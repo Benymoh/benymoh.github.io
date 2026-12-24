@@ -513,6 +513,22 @@
 
         let avancement = chargerAvancement();
 
+        function prechargerPageSuivante(chapitre, page) {
+            let chapitreSuivant = chapitre;
+            let pageSuivante = page + 1;
+
+            if (pageSuivante >= CHAPITRES[chapitreSuivant].pages.length) {
+                chapitreSuivant++;
+                pageSuivante = 0;
+            }
+
+            if (chapitreSuivant >= CHAPITRES.length) return;
+
+            const image = new Image();
+            image.fetchPriority = "low";
+            image.src = CHAPITRES[chapitreSuivant].pages[pageSuivante];
+        }
+
         function afficher() {
             const m = location.hash.match(/^#(\d+)-(\d+)$/);
             c = m && CHAPITRES[m[1] - 1] ? m[1] - 1 : null;
@@ -564,7 +580,20 @@
                 <nav>${DROITE_A_GAUCHE ? suiv + prec : prec + suiv}</nav>`;
             document.getElementById("prec").onclick = () => tourner(-1);
             document.getElementById("suiv").onclick = () => tourner(1);
-            document.getElementById("planche").onclick = () => tourner(1);
+            const planche = document.getElementById("planche");
+            planche.onclick = () => tourner(1);
+            const chapitreAffiche = c;
+            const pageAffichee = p;
+            const prechargerSuivante = () => {
+                if (c === chapitreAffiche && p === pageAffichee) {
+                    prechargerPageSuivante(chapitreAffiche, pageAffichee);
+                }
+            };
+            if (planche.complete) {
+                prechargerSuivante();
+            } else {
+                planche.addEventListener("load", prechargerSuivante, { once: true });
+            }
             scrollTo(0, 0);
         }
 
