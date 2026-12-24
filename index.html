@@ -284,6 +284,45 @@
             user-select: none;
         }
 
+        .feuille img.animation-avance {
+            animation: apparition-depuis-droite 150ms ease-out both;
+        }
+
+        .feuille img.animation-recul {
+            animation: apparition-depuis-gauche 150ms ease-out both;
+        }
+
+        @keyframes apparition-depuis-droite {
+            from {
+                opacity: .85;
+                transform: translateX(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes apparition-depuis-gauche {
+            from {
+                opacity: .85;
+                transform: translateX(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .feuille img.animation-avance,
+            .feuille img.animation-recul {
+                animation: none;
+            }
+        }
+
         nav {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -493,6 +532,7 @@
 
         const app = document.getElementById("app");
         let c = null, p = 0;
+        let sensAnimation = 0;
         const CLE_AVANCEMENT = "2-cool-2-die-avancement";
 
         function chargerAvancement() {
@@ -530,6 +570,8 @@
         }
 
         function afficher() {
+            const sensAffichage = sensAnimation;
+            sensAnimation = 0;
             const m = location.hash.match(/^#(\d+)-(\d+)$/);
             c = m && CHAPITRES[m[1] - 1] ? m[1] - 1 : null;
             document.title = TITRE;
@@ -568,6 +610,7 @@
             sauvegarderAvancement(c, p);
             const debut = c === 0 && p === 0;
             const fin = c === CHAPITRES.length - 1 && p === pages.length - 1;
+            const animation = sensAffichage > 0 ? "animation-avance" : sensAffichage < 0 ? "animation-recul" : "";
             const prec = `<button id="prec" ${debut ? "disabled" : ""}>← Précédent</button>`;
             const suiv = `<button id="suiv" ${fin ? "disabled" : ""}>Suivant →</button>`;
             app.innerHTML = `<header class="lecteur-header">
@@ -575,7 +618,7 @@
                     <div class="page-info"><strong>${CHAPITRES[c].titre}</strong><br>Page ${p + 1} sur ${pages.length}</div>
                 </header>
                 <div class="feuille">
-                    <img id="planche" src="${pages[p]}" alt="Page ${p + 1}">
+                    <img id="planche" class="${animation}" src="${pages[p]}" alt="Page ${p + 1}">
                 </div>
                 <nav>${DROITE_A_GAUCHE ? suiv + prec : prec + suiv}</nav>`;
             document.getElementById("prec").onclick = () => tourner(-1);
@@ -587,12 +630,8 @@
                     return;
                 }
 
-                if (event.pointerType === "touch" || matchMedia("(pointer: coarse)").matches) {
-                    const limite = planche.getBoundingClientRect();
-                    tourner(event.clientX < limite.left + limite.width / 2 ? -1 : 1);
-                } else {
-                    tourner(1);
-                }
+                const limite = planche.getBoundingClientRect();
+                tourner(event.clientX < limite.left + limite.width / 2 ? -1 : 1);
             };
             const chapitreAffiche = c;
             const pageAffichee = p;
@@ -616,9 +655,11 @@
 
             if (sens < 0) {
                 if (p > 0) {
+                    sensAnimation = sens;
                     location.hash = `${c + 1}-${p}`;
                 } else if (c > 0) {
                     const pagePrecedente = CHAPITRES[c - 1].pages.length;
+                    sensAnimation = sens;
                     location.hash = `${c}-${pagePrecedente}`;
                 }
                 return;
@@ -626,8 +667,10 @@
 
             if (sens > 0) {
                 if (p + 1 < pages.length) {
+                    sensAnimation = sens;
                     location.hash = `${c + 1}-${p + 2}`;
                 } else if (c + 1 < CHAPITRES.length) {
+                    sensAnimation = sens;
                     location.hash = `${c + 2}-1`;
                 }
             }
