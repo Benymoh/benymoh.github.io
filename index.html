@@ -581,7 +581,19 @@
             document.getElementById("prec").onclick = () => tourner(-1);
             document.getElementById("suiv").onclick = () => tourner(1);
             const planche = document.getElementById("planche");
-            planche.onclick = () => tourner(1);
+            planche.onclick = event => {
+                if (glissementDetecte) {
+                    glissementDetecte = false;
+                    return;
+                }
+
+                if (event.pointerType === "touch" || matchMedia("(pointer: coarse)").matches) {
+                    const limite = planche.getBoundingClientRect();
+                    tourner(event.clientX < limite.left + limite.width / 2 ? -1 : 1);
+                } else {
+                    tourner(1);
+                }
+            };
             const chapitreAffiche = c;
             const pageAffichee = p;
             const prechargerSuivante = () => {
@@ -628,11 +640,19 @@
             if (e.key === arriere) tourner(-1);
         });
         let x = null;
-        addEventListener("touchstart", e => x = e.touches.length === 1 ? e.touches[0].clientX : null);
+        let glissementDetecte = false;
+        addEventListener("touchstart", e => {
+            x = e.touches.length === 1 ? e.touches[0].clientX : null;
+            glissementDetecte = false;
+        });
         addEventListener("touchend", e => {
             if (x === null) return;
             const d = e.changedTouches[0].clientX - x;
-            if (Math.abs(d) > 60) tourner((d > 0) === DROITE_A_GAUCHE ? 1 : -1);
+            x = null;
+            if (Math.abs(d) > 60) {
+                glissementDetecte = true;
+                tourner((d > 0) === DROITE_A_GAUCHE ? 1 : -1);
+            }
         });
         addEventListener("hashchange", afficher);
         fetch("chapters.json")
