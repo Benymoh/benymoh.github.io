@@ -241,6 +241,12 @@
             margin-bottom: 18px;
         }
 
+        .lecteur-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .retour {
             width: fit-content;
             color: var(--muted);
@@ -370,6 +376,107 @@
         button:disabled {
             opacity: .28;
             cursor: default;
+        }
+
+        .bouton-plein-ecran {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0;
+            font-size: 1.25rem;
+        }
+
+        .bouton-quitter-plein-ecran {
+            display: none;
+        }
+
+        body.mode-plein-ecran {
+            overflow: hidden;
+        }
+
+        #app.mode-plein-ecran {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            background: var(--fond);
+        }
+
+        #app.mode-plein-ecran .lecteur-header,
+        #app.mode-plein-ecran nav {
+            display: none;
+        }
+
+        #app.mode-plein-ecran .feuille {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        #app.mode-plein-ecran .feuille img {
+            width: 100%;
+            height: 100%;
+            max-width: 100vw;
+            max-height: 100vh;
+            max-height: 100dvh;
+            object-fit: contain;
+        }
+
+        #app.mode-plein-ecran .bouton-quitter-plein-ecran {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            right: calc(12px + env(safe-area-inset-right));
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            width: 40px;
+            min-width: 40px;
+            min-height: 40px;
+            padding: 0;
+            border-color: rgba(255, 255, 255, .16);
+            border-radius: 50%;
+            background: rgba(17, 17, 20, .72);
+            font-size: 1.4rem;
+            opacity: .45;
+            transition: opacity .16s ease;
+        }
+
+        #app.mode-plein-ecran .bouton-quitter-plein-ecran:hover,
+        #app.mode-plein-ecran .bouton-quitter-plein-ecran:focus-visible {
+            opacity: 1;
+        }
+
+        .message-plein-ecran {
+            display: none;
+            position: fixed;
+            right: 16px;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            left: 16px;
+            z-index: 3;
+            width: fit-content;
+            max-width: 480px;
+            margin: auto;
+            padding: 12px 16px;
+            border: 1px solid var(--bordure);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--texte);
+            font-size: .85rem;
+        }
+
+        .message-plein-ecran.visible {
+            display: block;
         }
 
         .chargement,
@@ -589,6 +696,48 @@
             image.src = CHAPITRES[chapitreSuivant].pages[pageSuivante];
         }
 
+        function definirModePleinEcran(actif) {
+            app.classList.toggle("mode-plein-ecran", actif);
+            document.body.classList.toggle("mode-plein-ecran", actif);
+
+            const bouton = document.getElementById("plein-ecran");
+            if (bouton) bouton.setAttribute("aria-pressed", String(actif));
+        }
+
+        function afficherErreurPleinEcran(erreur) {
+            const message = document.getElementById("message-plein-ecran");
+            message.textContent = `Le plein écran du navigateur a échoué : ${erreur.message}`;
+            message.classList.add("visible");
+        }
+
+        async function entrerModePleinEcran() {
+            definirModePleinEcran(true);
+            if (!app.requestFullscreen) return;
+
+            try {
+                await app.requestFullscreen();
+            } catch (erreur) {
+                afficherErreurPleinEcran(erreur);
+            }
+        }
+
+        async function quitterModePleinEcran() {
+            if (document.fullscreenElement !== app || !document.exitFullscreen) {
+                definirModePleinEcran(false);
+                return;
+            }
+
+            try {
+                await document.exitFullscreen();
+            } catch (erreur) {
+                afficherErreurPleinEcran(erreur);
+            }
+        }
+
+        document.addEventListener("fullscreenchange", () => {
+            definirModePleinEcran(document.fullscreenElement === app);
+        });
+
         function afficher() {
             const sensAffichage = sensAnimation;
             sensAnimation = 0;
@@ -637,14 +786,21 @@
             const suiv = `<button id="suiv" class="${animationSuivante}" ${fin ? "disabled" : ""}>Suivant →</button>`;
             app.innerHTML = `<header class="lecteur-header">
                     <a class="retour" href="#">← Tous les chapitres</a>
-                    <div class="page-info"><strong>${CHAPITRES[c].titre}</strong><br>Page ${p + 1} sur ${pages.length}</div>
+                    <div class="lecteur-actions">
+                        <div class="page-info"><strong>${CHAPITRES[c].titre}</strong><br>Page ${p + 1} sur ${pages.length}</div>
+                        <button id="plein-ecran" class="bouton-plein-ecran" type="button" aria-label="Afficher la page seule en plein écran" aria-pressed="${app.classList.contains("mode-plein-ecran")}" title="Plein écran"><span aria-hidden="true">⛶</span></button>
+                    </div>
                 </header>
+                <button id="quitter-plein-ecran" class="bouton-quitter-plein-ecran" type="button" aria-label="Quitter le plein écran" title="Quitter le plein écran"><span aria-hidden="true">×</span></button>
                 <div class="feuille">
                     <img id="planche" class="${animation}" src="${pages[p]}" alt="Page ${p + 1}">
                 </div>
-                <nav>${DROITE_A_GAUCHE ? suiv + prec : prec + suiv}</nav>`;
+                <nav>${DROITE_A_GAUCHE ? suiv + prec : prec + suiv}</nav>
+                <p id="message-plein-ecran" class="message-plein-ecran" role="status" aria-live="polite"></p>`;
             document.getElementById("prec").onclick = () => tourner(-1);
             document.getElementById("suiv").onclick = () => tourner(1);
+            document.getElementById("plein-ecran").onclick = entrerModePleinEcran;
+            document.getElementById("quitter-plein-ecran").onclick = quitterModePleinEcran;
             const planche = document.getElementById("planche");
             planche.onclick = event => {
                 if (glissementDetecte) {
@@ -701,6 +857,12 @@
         const avant = DROITE_A_GAUCHE ? "ArrowLeft" : "ArrowRight";
         const arriere = DROITE_A_GAUCHE ? "ArrowRight" : "ArrowLeft";
         addEventListener("keydown", e => {
+            if (e.key === "Escape" && app.classList.contains("mode-plein-ecran")) {
+                e.preventDefault();
+                quitterModePleinEcran();
+                return;
+            }
+
             if (e.key === avant) tourner(1);
             if (e.key === arriere) tourner(-1);
         });
