@@ -318,7 +318,9 @@
 
         @media (prefers-reduced-motion: reduce) {
             .feuille img.animation-avance,
-            .feuille img.animation-recul {
+            .feuille img.animation-recul,
+            button.animation-avance,
+            button.animation-recul {
                 animation: none;
             }
         }
@@ -345,6 +347,24 @@
             transform: translateY(-2px);
             border-color: var(--accent);
             background: var(--surface-2);
+        }
+
+        button.animation-avance,
+        button.animation-recul {
+            animation: mise-en-evidence-bouton 220ms ease-out;
+        }
+
+        @keyframes mise-en-evidence-bouton {
+            0%,
+            100% {
+                filter: brightness(1);
+                box-shadow: 0 0 0 0 rgba(232, 255, 71, 0);
+            }
+
+            45% {
+                filter: brightness(1.12);
+                box-shadow: 0 0 0 3px rgba(232, 255, 71, .14);
+            }
         }
 
         button:disabled {
@@ -611,8 +631,10 @@
             const debut = c === 0 && p === 0;
             const fin = c === CHAPITRES.length - 1 && p === pages.length - 1;
             const animation = sensAffichage > 0 ? "animation-avance" : sensAffichage < 0 ? "animation-recul" : "";
-            const prec = `<button id="prec" ${debut ? "disabled" : ""}>← Précédent</button>`;
-            const suiv = `<button id="suiv" ${fin ? "disabled" : ""}>Suivant →</button>`;
+            const animationPrecedent = sensAffichage < 0 ? "animation-recul" : "";
+            const animationSuivante = sensAffichage > 0 ? "animation-avance" : "";
+            const prec = `<button id="prec" class="${animationPrecedent}" ${debut ? "disabled" : ""}>← Précédent</button>`;
+            const suiv = `<button id="suiv" class="${animationSuivante}" ${fin ? "disabled" : ""}>Suivant →</button>`;
             app.innerHTML = `<header class="lecteur-header">
                     <a class="retour" href="#">← Tous les chapitres</a>
                     <div class="page-info"><strong>${CHAPITRES[c].titre}</strong><br>Page ${p + 1} sur ${pages.length}</div>
