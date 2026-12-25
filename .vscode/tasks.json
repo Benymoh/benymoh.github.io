@@ -6,7 +6,7 @@
 			"type": "shell",
 			"command": "node",
 			"args": [
-				"generate-manifest.js"
+				"config/generate-manifest.js"
 			],
 			"isBackground": false,
 			"problemMatcher": [],

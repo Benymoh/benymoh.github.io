@@ -12,6 +12,8 @@ Choisissez un chapitre sur la page d’accueil, puis avancez ou reculez avec les
 
 - `index.html` contient le lecteur.
 - `chapters.json` répertorie les chapitres et l’ordre de leurs pages.
+- `config/generate-manifest.js` génère `chapters.json` depuis les dossiers de chapitres (`node config/generate-manifest.js`).
+- `config/` contient aussi la configuration Jekyll (`--config config/_config.yml`), le manifeste de l’application web et les variantes d’icône générées depuis `2c2d_logo.png`.
 - `pages/` contient les images du manga.
 - `wiki/` contient le wiki, sa recherche et les fiches des personnages et des pouvoirs.
 

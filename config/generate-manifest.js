@@ -1,7 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 
-const racine = path.join(__dirname, "pages", "2 Cool 2 Die");
+const racineProjet = path.join(__dirname, "..");
+const racine = path.join(racineProjet, "pages", "2 Cool 2 Die");
 const manifest = [];
 
 const dossiers = fs.readdirSync(racine, { withFileTypes: true })
@@ -30,5 +31,5 @@ for (const dossier of dossiers) {
     }
 }
 
-fs.writeFileSync(path.join(__dirname, "chapters.json"), JSON.stringify(manifest, null, 2), "utf8");
+fs.writeFileSync(path.join(racineProjet, "chapters.json"), JSON.stringify(manifest, null, 2), "utf8");
 console.log(`${manifest.length} chapitres liés, ${manifest.reduce((total, chapitre) => total + chapitre.pages.length, 0)} pages.`);
