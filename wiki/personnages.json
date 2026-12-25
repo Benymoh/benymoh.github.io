@@ -1,0 +1,510 @@
+[
+  {
+    "id": "shen",
+    "nom": "Shen",
+    "resume": "À la suite du massacre perpétré sur son île natale, Shen se lance dans une quête de vengeance et de justice.",
+    "tags": [
+      "personnage",
+      "héros",
+      "combattant",
+      "utilisateur"
+    ],
+    "spoiler": false,
+    "image": "images/personnages/shen.webp",
+    "imageAlt": "Shen",
+    "imageCaption": "Shen, à la fin de la saga Flower Town.",
+    "illustrations": [
+      {
+        "label": "Forme normale",
+        "image": "images/personnages/shen.webp",
+        "imageAlt": "Shen",
+        "description": "Shen, à la fin de la saga Flower Town.",
+        "spoiler": false
+      },
+      {
+        "label": "Transformation",
+        "image": "images/personnages/shen-transformation.webp",
+        "imageAlt": "Shen transformé",
+        "description": "Shen transformé lors de son combat contre Neron.",
+        "spoiler": true
+      }
+    ],
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Humain"
+      },
+      {
+        "label": "Âge",
+        "valeur": "19 ans"
+      },
+      {
+        "label": "Taille",
+        "valeur": "1,80 m"
+      },
+      {
+        "label": "Origine",
+        "valeur": "Île des Reptiles"
+      },
+      {
+        "label": "Surnom",
+        "valeur": "Supersonic"
+      },
+      {
+        "label": "Statut",
+        "valeur": "Vivant",
+        "spoiler": true
+      },
+      {
+        "label": "Pouvoir",
+        "valeur": "Speed/Strength",
+        "spoiler": true
+      },
+      {
+        "label": "Famille",
+        "valeur": "Kame (frère adoptif), Draki (père adoptif), Ignea (mère adoptive)"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Apparence et signes distinctifs",
+        "texte": "Shen est un jeune homme aux cheveux noirs mi-longs, souvent coiffés en une petite houppe. Sa musculature est bien dessinée. Depuis son arrivée à Flower Town, il porte régulièrement des lunettes de soleil."
+      },
+      {
+        "titre": "Personnalité",
+        "texte": "Shen est sociable, courageux et loyal. Il voue une profonde aversion à l’injustice. Son impulsivité et son manque de réflexion peuvent toutefois le conduire dans des situations délicates. Guidé par un sens aigu de la justice, il est prêt à se battre pour protéger ceux qu’il aime, qu’ils soient proches ou éloignés, vivants ou morts."
+      },
+      {
+        "titre": "Histoire",
+        "texte": "Recueilli très jeune sur l’Île des Reptiles, Shen a été élevé par Draki et Ignea comme leur propre fils. Il a grandi auprès de Kame, son frère adoptif, avec qui il entretient un lien très fort. Sa vie bascule lorsqu’un massacre frappe son île natale. Le massacre aurait été commandité par le Magicien. Cet événement pousse Shen à partir en quête de vengeance et de justice. Depuis, il parcourt le monde et affronte les ennemis qui se dressent sur sa route."
+      },
+      {
+        "titre": "Pouvoir : Speed/Strength",
+        "texte": "Chaque activité physique — courir, marcher, sauter ou danser, par exemple — permet à Shen d’accumuler de l’énergie, à la manière d’une batterie. Il peut ensuite libérer cette réserve pour accroître sa vitesse ou sa force. L’énergie s’accumule d’autant plus rapidement que son mouvement est rapide."
+      },
+      {
+        "titre": "Style de combat",
+        "texte": "Entraîné dès son plus jeune âge par les dragons, Shen maîtrise leur art martial, le Reptiloku de la Griffe, dont les frappes peuvent déchirer les chairs avec une facilité déconcertante. Il sait également manier différentes armes : l’épée qu’il achète à Flower Town, ainsi que Requiem, la lame que Reaper lui a confiée."
+      },
+      {
+        "titre": "Arrivée à Flower Town",
+        "texte": "Avec Kame, Shen arrive à Flower Town pour enquêter sur le Magicien et retrouver Hsysath. Après avoir dépensé une partie de leur argent en vêtements et en arme, ils acceptent de participer à la ligue de combats clandestins afin de pouvoir manger."
+      }
+    ]
+  },
+  {
+    "id": "kame",
+    "nom": "Kame",
+    "resume": "Dragon et grand frère adoptif de Shen.",
+    "tags": [
+      "personnage",
+      "dragon",
+      "combattant"
+    ],
+    "image": "images/personnages/kame.webp",
+    "imageAlt": "Kame",
+    "imageCaption": "Kame, sur la couverture du chapitre 1.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Dragon"
+      },
+      {
+        "label": "Âge",
+        "valeur": "20 ans"
+      },
+      {
+        "label": "Taille",
+        "valeur": "1,90 m (avec les cornes)"
+      },
+      {
+        "label": "Origine",
+        "valeur": "Île des Reptiles"
+      },
+      {
+        "label": "Famille",
+        "valeur": "Draki (père), Ignea (mère), Shen (frère adoptif)"
+      },
+      {
+        "label": "Statut",
+        "valeur": "Vivant",
+        "spoiler": true
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Personnalité",
+        "texte": "Kame est sûr de lui, taquin et loyal envers son frère adoptif Shen. Il reste généralement plus réfléchi que Shen et demande conseil lorsqu’une situation dépasse leurs forces."
+      },
+      {
+        "titre": "Rôle dans l’attaque",
+        "texte": "Kame combat aux côtés de Shen dans la forêt, puis retourne à la défense du village. Il retrouve Draki et l’Ancien, apprend que le géant possède une armure animée par un sceau magique et rejoint Shen pour agir selon les conseils de l’Ancien."
+      },
+      {
+        "titre": "Style de combat",
+        "texte": "Kame maîtrise le Reptiloku et peut cracher du feu. Il utilise également sa force physique pour lancer de lourds objets."
+      },
+      {
+        "titre": "Arrivée à Flower Town",
+        "texte": "Avec Shen, Kame arrive à Flower Town pour enquêter sur le Magicien. Ils participent ensuite à la ligue de combats clandestins proposée par Zakx afin de gagner de l’argent."
+      }
+    ]
+  },
+  {
+    "id": "draki",
+    "nom": "Draki",
+    "resume": "Roi des dragons, père de Kame et père adoptif de Shen.",
+    "tags": [
+      "personnage",
+      "dragon",
+      "roi"
+    ],
+    "image": "images/personnages/draki.webp",
+    "imageAlt": "Draki",
+    "imageCaption": "Draki.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Dragon"
+      },
+      {
+        "label": "Titre",
+        "valeur": "Roi des dragons"
+      },
+      {
+        "label": "Famille",
+        "valeur": "Kame (fils), Shen (fils adoptif)"
+      },
+      {
+        "label": "Lieu",
+        "valeur": "Île des Reptiles"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Rôle",
+        "texte": "Draki veille à la protection de l’Ancien dans la forêt pendant l’attaque du village. Il accueille de nouveau Kame et Shen après leur combat contre le Seigneur."
+      },
+      {
+        "titre": "Prise de décision",
+        "texte": "À la suite de l’attaque, Draki prépare avec l’Ancien le départ de Shen et Kame vers le continent. Ils doivent partir une semaine plus tard pour laisser leurs blessures guérir."
+      }
+    ]
+  },
+  {
+    "id": "ancien",
+    "nom": "L’Ancien",
+    "resume": "Tortue sage recherchée par les assaillants de l’île.",
+    "tags": [
+      "personnage",
+      "tortue",
+      "sage"
+    ],
+    "image": "images/personnages/ancien.webp",
+    "imageAlt": "L’Ancien",
+    "imageCaption": "L’Ancien.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Tortue"
+      },
+      {
+        "label": "Rôle",
+        "valeur": "Conseiller et sage"
+      },
+      {
+        "label": "Lieu",
+        "valeur": "Île des Reptiles"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Protection",
+        "texte": "Pendant l’attaque, l’Ancien est protégé par Draki dans la forêt. Les soldats ennemis cherchent sa position."
+      },
+      {
+        "titre": "Explication de l’armure",
+        "texte": "L’Ancien comprend que le géant est animé par un sceau magique placé à l’intérieur de son armure. Selon lui, détruire ce sceau permet de priver l’armure de ses forces."
+      },
+      {
+        "titre": "Mission sur le continent",
+        "texte": "Après l’attaque, l’Ancien autorise Shen et Kame à partir pour Flower Town. Ils doivent rechercher des informations sur le Magicien et prévenir Hsysath de l’attaque."
+      }
+    ]
+  },
+  {
+    "id": "seigneur-armure",
+    "nom": "Le Seigneur à l’armure vivante",
+    "resume": "Géant portant une armure enchantée, à la tête des soldats qui attaquent l’île.",
+    "tags": [
+      "personnage",
+      "ennemi",
+      "armure vivante"
+    ],
+    "image": "images/personnages/seigneur-armure.webp",
+    "imageAlt": "Le Seigneur à l’armure vivante",
+    "imageCaption": "Le Seigneur à l’armure vivante.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Inconnue"
+      },
+      {
+        "label": "Apparence",
+        "valeur": "Géant portant une armure vivante"
+      },
+      {
+        "label": "Objectif",
+        "valeur": "Trouver l’Ancien"
+      },
+      {
+        "label": "Statut",
+        "valeur": "Détruit"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Attaque de l’île",
+        "texte": "Le Seigneur dirige une centaine de soldats masqués lors de l’attaque du village. Il ordonne à ses hommes de tuer ceux qui leur barrent la route et de trouver l’Ancien."
+      },
+      {
+        "titre": "Armure vivante",
+        "texte": "La puissance du Seigneur vient d’un sceau magique placé à l’intérieur de son armure. Les frappes normales de Shen et Kame sont inefficaces tant que le sceau n’est pas détruit."
+      },
+      {
+        "titre": "Défaite",
+        "texte": "Shen entre dans l’armure et brise le sceau magique. L’armure se désagrège ensuite et ses forces quittent le Seigneur."
+      }
+    ]
+  },
+  {
+    "id": "magicien",
+    "nom": "Le Magicien",
+    "resume": "Personnage recherché dans le monde, évoqué comme le possible responsable de l’attaque.",
+    "tags": [
+      "personnage",
+      "ennemi",
+      "magie"
+    ],
+    "spoiler": true,
+    "image": "images/personnages/magicien.webp",
+    "imageAlt": "Le Magicien",
+    "imageCaption": "Le Magicien.",
+    "informations": [
+      {
+        "label": "Statut",
+        "valeur": "Personne recherchée"
+      },
+      {
+        "label": "Rapport avec l’attaque",
+        "valeur": "Responsable supposé"
+      },
+      {
+        "label": "Information connue",
+        "valeur": "Peut utiliser un sceau magique"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Évocation dans le chapitre 1",
+        "texte": "Après l’attaque, l’Ancien déduit que le responsable est probablement le Magicien lorsque les détails du sceau magique sont connus."
+      },
+      {
+        "titre": "Objectif de l’enquête",
+        "texte": "Shen et Kame doivent chercher des informations sur le Magicien à Flower Town, à la demande de l’Ancien."
+      }
+    ]
+  },
+  {
+    "id": "wolf",
+    "nom": "Marshall Wolf",
+    "resume": "Parrain de la famille mafieuse Red Cross, père de Fox et allié présumé du Magicien.",
+    "tags": [
+      "personnage",
+      "ennemi",
+      "mafieux"
+    ],
+    "image": "images/personnages/wolf.webp",
+    "imageAlt": "Marshall Wolf",
+    "imageCaption": "Marshall Wolf.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Humain"
+      },
+      {
+        "label": "Titre",
+        "valeur": "Parrain"
+      },
+      {
+        "label": "Famille",
+        "valeur": "Red Cross"
+      },
+      {
+        "label": "Famille",
+        "valeur": "Fox (fils)"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Red Cross",
+        "texte": "Wolf dirige la famille mafieuse Red Cross et prépare un projet visant à affaiblir sa rivale, la famille Viper."
+      },
+      {
+        "titre": "Alliance avec le Magicien",
+        "texte": "Wolf affirme avoir trouvé une alliance permettant d’anéantir Nile Viper et sa famille. En échange, il a accepté de vendre l’âme de Fox au Magicien."
+      },
+      {
+        "titre": "Trahison",
+        "texte": "Dans le désert, Wolf tire sur Fox et utilise son sang pour tracer un sigle destiné au Magicien. Il abandonne ensuite son fils dans le désert."
+      }
+    ]
+  },
+  {
+    "id": "fox",
+    "nom": "Marshall Fox",
+    "resume": "Assassin abandonné dans le désert après avoir été trahi par son père, Marshall Wolf.",
+    "tags": [
+      "personnage",
+      "héros",
+      "assassin",
+      "combattant"
+    ],
+    "image": "images/personnages/fox.webp",
+    "imageAlt": "Marshall Fox",
+    "imageCaption": "Marshall Fox.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Humain"
+      },
+            {
+        "label": "Âge",
+        "valeur": "21 ans"
+      },
+      {
+        "label": "Taille",
+        "valeur": "1,80 m"
+      },
+      {
+        "label": "Origine",
+        "valeur": "Midnight City"
+      },
+      {
+        "label": "Arme",
+        "valeur": "Grande épée (Mephistophélès)"
+      },
+      {
+        "label": "Famille",
+        "valeur": "Marshall Wolf (père)"
+      },
+      {
+        "label": "Objectif",
+        "valeur": "Retrouver son père pour se venger"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Trahison et survie",
+        "texte": "Wolf tire dans le ventre de Fox puis l’abandonne dans le désert après avoir tracé un sigle avec son sang. Fox survit jusqu’à ce que des villageois d’Agbara le retrouvent."
+      },
+      {
+        "titre": "Pouvoir naissant",
+        "texte": "Dans le désert, Fox ressent un « souffle » qui semble transfigurer son âme et rendre son corps invincible. Il pense avoir eu un aperçu d’un pouvoir lié à son être."
+      },
+      {
+        "titre": "Voyage vers Flower Town",
+        "texte": "Guéri par Saba, Fox reçoit de Jaguar une arme nommée Pétunia. Avec Jaguar, il quitte Agbara pour rejoindre Flower Town et poursuivre sa vengeance."
+      }
+    ]
+  },
+  {
+    "id": "jaguar",
+    "nom": "Jaguar",
+    "resume": "Combattant d’Agbara qui souhaite devenir l’homme le plus fort du monde.",
+    "tags": [
+      "personnage",
+      "héros",
+      "combattant"
+    ],
+    "image": "images/personnages/jaguar.webp",
+    "imageAlt": "Jaguar",
+    "imageCaption": "Jaguar.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Humain"
+      },
+      {
+        "label": "Origine",
+        "valeur": "Village d’Agbara"
+      },
+      {
+        "label": "Arme",
+        "valeur": "Shuriken géant « Pétunia »"
+      },
+      {
+        "label": "Objectif",
+        "valeur": "Devenir l’homme le plus fort du monde"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Force physique",
+        "texte": "Jaguar est reconnu comme le combattant le plus fort du village d’Agbara. Il souhaite que d’autres témoins puissent attester sa puissance."
+      },
+      {
+        "titre": "Pouvoir naissant",
+        "texte": "Jaguar raconte avoir dévié avec son esprit une pierre lancée pendant un braquage lorsqu’il était enfant. Il considère cet épisode comme une inspiration liée à son pouvoir."
+      },
+      {
+        "titre": "Relation avec Fox",
+        "texte": "Jaguar propose à Fox de lui servir de guide dans le désert. Les deux quittent ensuite Agbara pour Flower Town."
+      }
+    ]
+  },
+  {
+    "id": "saba",
+    "nom": "Saba",
+    "image": "images/personnages/saba.webp",
+    "imageAlt": "Saba",
+    "resume": "Princesse du Pays des sables capable de guérir Fox.",
+    "tags": [
+      "personnage",
+      "princesse",
+      "guérisseuse"
+    ],
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Humain"
+      },
+      {
+        "label": "Titre",
+        "valeur": "Princesse du Pays des sables"
+      },
+      {
+        "label": "Famille",
+        "valeur": "Le Roi (père)"
+      },
+      {
+        "label": "Pouvoir",
+        "valeur": "Pouvoir de Saba"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Guérison",
+        "texte": "Saba soigne les blessures de Fox lorsqu’il est ramené à Agbara. Cette capacité lui permet de rétablir rapidement les combattants gravement blessés."
+      },
+      {
+        "titre": "Lien avec Jaguar",
+        "texte": "Saba connaît Jaguar depuis l’enfance. Malgré la haine du Roi envers lui, elle joue régulièrement avec Jaguar et tente de l’aider."
+      },
+      {
+        "titre": "Départ de Fox",
+        "texte": "Saba demande à Fox de rapporter Pétunia à Jaguar, puis lui souhaite bon voyage lorsqu’il quitte Agbara avec celui-ci."
+      }
+    ]
+  }
+]

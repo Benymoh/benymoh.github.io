@@ -19,7 +19,7 @@ Choisissez un chapitre sur la page d’accueil, puis avancez ou reculez avec les
 
 ## Wiki
 
-Ajoutez les fiches dans `wiki/wiki.json`, dans la collection `personnages` ou `pouvoirs`. Chaque fiche doit avoir un `id` unique dans sa collection, un `nom`, un `resume` et une liste `sections` :
+Les fiches du wiki sont réparties par catégorie : `wiki/personnages.json`, `wiki/pouvoirs.json` et `wiki/lieux.json`. Chaque fichier contient une liste de fiches. Chaque fiche doit avoir un `id` unique dans sa catégorie, un `nom`, un `resume` et une liste `sections` :
 
 ```json
 {
@@ -28,11 +28,11 @@ Ajoutez les fiches dans `wiki/wiki.json`, dans la collection `personnages` ou `p
   "resume": "Une courte présentation.",
   "tags": ["mot-cle"],
   "spoiler": false,
-  "image": "images/nom-de-la-fiche.svg",
+  "image": "images/personnages/nom-de-la-fiche.webp",
   "illustrations": [
     {
       "label": "Forme normale",
-      "image": "images/nom-de-la-fiche.svg",
+      "image": "images/personnages/nom-de-la-fiche.webp",
       "imageAlt": "Description de l’image",
       "description": "Légende de cette illustration.",
       "spoiler": false
@@ -48,4 +48,4 @@ Ajoutez les fiches dans `wiki/wiki.json`, dans la collection `personnages` ou `p
 }
 ```
 
-Les `tags`, `spoiler`, `image`, `imageAlt`, `imageCaption`, `illustrations` et `informations` sont facultatifs. Mets `"spoiler": true` sur la fiche pour flouter son image dans les résultats. Pour proposer plusieurs visuels dans la fiche individuelle, ajoute une liste `illustrations` : chaque entrée doit comporter un `label`, un chemin `image` et une `description`, et peut avoir son propre `imageAlt` et `spoiler`. Le lecteur choisit le visuel avec les boutons au-dessus de l’image ; un spoiler doit être révélé séparément pour chaque illustration. Quand `illustrations` est présent, la première entrée est affichée par défaut. Les champs racine `image`, `imageAlt` et `imageCaption` continuent de servir à l’aperçu dans la recherche. Tu peux aussi mettre `"spoiler": true` sur une entrée de `informations` pour en masquer uniquement la valeur ; le lecteur clique sur « SPOILER » pour l’afficher. Les images se placent dans `wiki/images/`; `informations` alimente l’encadré latéral. Les tags servent à la recherche. Les fiches sont accessibles depuis la recherche du wiki, et les sections permettent d’adapter le contenu à chaque personnage ou pouvoir.
+Les `tags`, `spoiler`, `image`, `imageAlt`, `imageCaption`, `illustrations` et `informations` sont facultatifs. Mets `"spoiler": true` sur la fiche pour flouter son image dans les résultats. Pour proposer plusieurs visuels dans la fiche individuelle, ajoute une liste `illustrations` : chaque entrée doit comporter un `label`, un chemin `image` et une `description`, et peut avoir son propre `imageAlt` et `spoiler`. Le lecteur choisit le visuel avec les boutons au-dessus de l’image ; un spoiler doit être révélé séparément pour chaque illustration. Quand `illustrations` est présent, la première entrée est affichée par défaut. Les champs racine `image`, `imageAlt` et `imageCaption` continuent de servir à l’aperçu dans la recherche. Tu peux aussi mettre `"spoiler": true` sur une entrée de `informations` pour en masquer uniquement la valeur ; le lecteur clique sur « SPOILER » pour l’afficher. Range les images selon leur catégorie dans `wiki/images/personnages/`, `wiki/images/pouvoirs/` ou `wiki/images/lieux/` et indique leur chemin relatif à `wiki/` dans le JSON. `informations` alimente l’encadré latéral. Les tags servent à la recherche. Les fiches sont accessibles depuis la recherche du wiki.

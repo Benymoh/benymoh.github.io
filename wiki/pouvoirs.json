@@ -1,0 +1,182 @@
+[
+  {
+    "id": "speed-strength",
+    "nom": "Speed/Strength",
+    "resume": "Speed/Strength transforme l’activité physique de Shen en réserve d’énergie. Il peut ensuite la dépenser comme il le souhaite ; plus il se déplace vite, plus cette réserve se remplit rapidement.",
+    "tags": [
+      "pouvoir",
+      "vitesse",
+      "force",
+      "Shen"
+    ],
+    "image": "images/pouvoirs/speed-strength.webp",
+    "imageAlt": "Schéma.",
+    "imageCaption": "Schéma représentant l'accumulation et la libération d'énergie.",
+    "informations": [
+      {
+        "label": "Type d'éveil",
+        "valeur": "Entrainé"
+      },
+      {
+        "label": "Effets",
+        "valeur": "Vitesse et force, création d'énergie"
+      },
+      {
+        "label": "Recharge",
+        "valeur": "Accélérée par le mouvement"
+      },
+      {
+        "label": "Utilisateur(s)",
+        "valeur": "Shen"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Principe général",
+        "texte": "Lorsqu’il pratique une activité physique, Shen accumule de l’énergie dans une réserve interne, comparable à une batterie. Il peut ensuite libérer cette énergie de différentes manières : accroître ses capacités physiques, tirer des rayons d’énergie, et même voler.\nLe rythme d’accumulation dépend de son mouvement : plus Shen se déplace rapidement, plus la réserve se remplit vite. Le pouvoir transforme donc l’effort fourni en potentiel qu’il pourra dépenser au moment opportun."
+      },
+      {
+        "titre": "Applications tactiques",
+        "texte": "En utilisant son pouvoir, Shen devient extrêmement rapide et puissant, ce qui lui permet de surprendre ses adversaires et de prendre l’avantage dans les combats.\n Lors de son combat contre Néron, il a démontré qu'il était vraiment difficile, même contre un adversaire plus fort, de le toucher lorsqu’il se déplace à grande vitesse. Son pouvoir est également très utile à longue distance, car il lui permet de tirer des projectiles d'energie assez puissants pour blesser voir tuer des ennemis à distance. Enfin, il peut utiliser son pouvoir pour voler, ce qui lui offre une grande mobilité et la possibilité d’attaquer depuis les airs."
+      },
+      {
+        "titre": "Limites et contreparties",
+        "texte": "Speed/Strength n’offre pas une réserve illimitée : toute énergie dépensée doit d’abord être accumulée par l’activité physique. Une immobilisation ou un rythme imposé trop lent réduit les possibilités de recharge. À l’inverse, se déplacer rapidement pour se charger peut exposer Shen ou lui faire perdre une position favorable.\nAu début du combat, lorsque Shen n'est pas encore chargé, il est vraiment vulnérable."
+      }
+    ]
+  },
+  {
+    "id": "pouvoir-de-saba",
+    "nom": "Pouvoir de Saba",
+    "resume": "Pouvoir de guérison de Saba, permettant de rétablir les blessés.",
+    "tags": [
+      "pouvoir",
+      "guérison",
+      "Saba"
+    ],
+    "informations": [
+      {
+        "label": "Utilisateur",
+        "valeur": "Saba"
+      },
+      {
+        "label": "Effet connu",
+        "valeur": "Guérison des blessures"
+      },
+      {
+        "label": "Nom officiel",
+        "valeur": "Non connu"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Principe connu",
+        "texte": "Saba possède un pouvoir de guérison de naissance. Elle utilise cette capacité pour remettre Fox sur pied après ses blessures dans le désert."
+      },
+      {
+        "titre": "Applications",
+        "texte": "Le pouvoir de Saba peut réduire une blessure grave au point de permettre au blessé de marcher à nouveau. Jaguar considère que sa présence rendrait les combats moins risqués."
+      }
+    ]
+  },
+  {
+    "id": "pouvoir-de-fox",
+    "nom": "Pouvoir de Fox",
+    "resume": "Pouvoir naissant de Fox, aperçu dans le désert sous la forme d’un souffle qui semble rendre son corps invincible.",
+    "tags": [
+      "pouvoir",
+      "naissance",
+      "Fox"
+    ],
+    "informations": [
+      {
+        "label": "Utilisateur",
+        "valeur": "Fox"
+      },
+      {
+        "label": "Effet pressenti",
+        "valeur": "Invulnérabilité ou résistance exceptionnelle"
+      },
+      {
+        "label": "Nom officiel",
+        "valeur": "Non connu"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Inspiration",
+        "texte": "Après avoir été blessé et laissé dans le désert, Fox ressent un « souffle » qui transfigure son âme. Son corps semble devenir invincible, bien que Fox ne soit pas certain que cette impression ne provienne pas de la douleur."
+      },
+      {
+        "titre": "Limites",
+        "texte": "Le pouvoir n’a pas encore été nommé ni utilisé de manière contrôlée. Son fonctionnement, ses applications et ses limites restent inconnus."
+      }
+    ]
+  },
+  {
+    "id": "pouvoir-de-jaguar",
+    "nom": "Pouvoir de Jaguar",
+    "resume": "Pouvoir naissant de Jaguar, lié à une capacité pressentie de déviation par l’esprit.",
+    "tags": [
+      "pouvoir",
+      "naissance",
+      "Jaguar",
+      "psychisme"
+    ],
+    "informations": [
+      {
+        "label": "Utilisateur",
+        "valeur": "Jaguar"
+      },
+      {
+        "label": "Effet pressenti",
+        "valeur": "Dévier des objets par l’esprit"
+      },
+      {
+        "label": "Nom officiel",
+        "valeur": "Non connu"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Inspiration",
+        "texte": "Jaguar explique avoir dévié avec son esprit une pierre lancée contre une caméra pendant un braquage. Il considère cet événement comme une inspiration liée à son pouvoir."
+      },
+      {
+        "titre": "Limites",
+        "texte": "Ce pouvoir n’a pas encore été nommé ni pleinement maîtrisé. Le script ne précise pas son mode d’action ni ses limites."
+      }
+    ]
+  },
+  {
+    "id": "sigle-de-sang",
+    "nom": "Sigle de sang",
+    "resume": "Trace magique réalisée avec le sang de Fox, permettant au Magicien d’être informé de sa mort.",
+    "tags": [
+      "pouvoir",
+      "magie",
+      "sigle",
+      "Magicien"
+    ],
+    "informations": [
+      {
+        "label": "Utilisateur connu",
+        "valeur": "Le Magicien"
+      },
+      {
+        "label": "Matériel",
+        "valeur": "Sang de la victime"
+      },
+      {
+        "label": "Effet connu",
+        "valeur": "Confirmation magique de la mort"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Utilisation",
+        "texte": "Marshall Wolf trace un « M » dans un ovale avec le sang de Fox. Selon lui, ce sigle permet au Magicien de confirmer que Fox est mort."
+      }
+    ]
+  }
+]

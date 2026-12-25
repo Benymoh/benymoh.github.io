@@ -388,31 +388,34 @@
         const etat = document.getElementById("etat");
         const retour = document.getElementById("retour");
         const collections = {
-            personnage: "personnages",
-            pouvoir: "pouvoirs"
+            personnage: "personnages.json",
+            pouvoir: "pouvoirs.json",
+            lieu: "lieux.json"
         };
 
-        if (type === "personnage" || type === "pouvoir") {
+        if (type === "personnage" || type === "pouvoir" || type === "lieu") {
             retour.href = `./index.html?type=${encodeURIComponent(type)}`;
         }
 
-        fetch("wiki.json")
-            .then(reponse => {
-                if (!reponse.ok) throw new Error("Impossible de charger wiki.json.");
-                return reponse.json();
-            })
-            .then(wiki => {
+        Promise.resolve()
+            .then(() => {
                 if (!collections[type] || !id) {
                     throw new Error("Lien de fiche invalide.");
                 }
-                const fiches = wiki[collections[type]];
+                return fetch(collections[type]);
+            })
+            .then(reponse => {
+                if (!reponse.ok) throw new Error(`Impossible de charger ${collections[type]}.`);
+                return reponse.json();
+            })
+            .then(fiches => {
                 if (!Array.isArray(fiches)) {
-                    throw new Error(`La collection ${collections[type]} est absente de wiki.json.`);
+                    throw new Error(`${collections[type]} doit contenir une liste de fiches.`);
                 }
                 const fiche = fiches.find(element => element.id === id);
                 if (!fiche) throw new Error("Cette fiche n’existe pas.");
                 if (!fiche.nom || !fiche.resume || !Array.isArray(fiche.sections)) {
-                    throw new Error("Cette fiche est incomplète dans wiki.json.");
+                    throw new Error(`Cette fiche est incomplète dans ${collections[type]}.`);
                 }
                 if (fiche.spoiler !== undefined && typeof fiche.spoiler !== "boolean") {
                     throw new Error(`Le champ spoiler de la fiche « ${fiche.nom} » doit être true ou false.`);
@@ -422,7 +425,7 @@
                 }
 
                 document.title = `${fiche.nom} — Wiki 2 Cool 2 Die`;
-                const nomType = type === "personnage" ? "Personnage" : "Pouvoir";
+                const nomType = type === "personnage" ? "Personnage" : type === "pouvoir" ? "Pouvoir" : "Lieu";
                 document.getElementById("type").textContent = nomType;
                 document.getElementById("nom").textContent = fiche.nom;
                 document.getElementById("resume").textContent = fiche.resume;

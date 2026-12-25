@@ -1,0 +1,175 @@
+[
+  {
+    "id": "desert",
+    "nom": "Le désert",
+    "resume": "Vaste région traversée sous une chaleur extrême où Wolf abandonne Fox.",
+    "tags": [
+      "lieu",
+      "désert",
+      "Pays des sables"
+    ],
+    "image": "images/lieux/desert.webp",
+    "imageAlt": "Le désert",
+    "imageCaption": "Le désert.",
+    "informations": [
+      {
+        "label": "Type",
+        "valeur": "Désert"
+      },
+      {
+        "label": "Danger connu",
+        "valeur": "Chaleur extrême"
+      },
+      {
+        "label": "Événement majeur",
+        "valeur": "Abandon de Fox"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Trahison de Fox",
+        "texte": "Wolf et ses hommes traversent le désert en Jeep avant de tirer sur Fox et de l’abandonner sur place."
+      },
+      {
+        "titre": "Sauvetage",
+        "texte": "Un bédouin découvre Fox agonisant et le ramène au village d’Agbara."
+      }
+    ]
+  },
+  {
+    "id": "agbara",
+    "nom": "Agbara",
+    "resume": "Village où Fox est secouru, puis où il rencontre Jaguar et Saba.",
+    "tags": [
+      "lieu",
+      "village",
+      "Pays des sables"
+    ],
+    "informations": [
+      {
+        "label": "Type",
+        "valeur": "Village"
+      },
+      {
+        "label": "Habitants connus",
+        "valeur": "Jaguar, Saba, Hadil"
+      },
+      {
+        "label": "Situation",
+        "valeur": "Dans le désert"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Soins de Fox",
+        "texte": "Fox est ramené à Agbara après avoir été découvert dans le désert. Saba utilise son pouvoir pour le guérir."
+      },
+      {
+        "titre": "Départ",
+        "texte": "Fox et Jaguar quittent Agbara ensemble pour se rendre à Flower Town."
+      }
+    ]
+  },
+  {
+    "id": "pays-des-sables",
+    "nom": "Pays des sables",
+    "resume": "Royaume dirigé par le père de Saba et où se trouve Agbara.",
+    "tags": [
+      "lieu",
+      "royaume",
+      "désert"
+    ],
+    "informations": [
+      {
+        "label": "Type",
+        "valeur": "Pays"
+      },
+      {
+        "label": "Dirigeant",
+        "valeur": "Le Roi"
+      },
+      {
+        "label": "Ville connue",
+        "valeur": "Agbara"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Saba",
+        "texte": "Saba est la princesse du Pays des sables et la fille du Roi."
+      }
+    ]
+  },
+  {
+    "id": "ile-des-reptiles",
+    "nom": "Île des Reptiles",
+    "resume": "Île isolée au milieu de la mer où vivent des reptiles humanoïdes en société.",
+    "tags": [
+      "lieu",
+      "île",
+      "village",
+      "dragons"
+    ],
+    "informations": [
+      {
+        "label": "Type",
+        "valeur": "Île"
+      },
+      {
+        "label": "Habitants connus",
+        "valeur": "Reptiles humanoïdes et dragons"
+      },
+      {
+        "label": "Situation",
+        "valeur": "Isolée au milieu de la mer"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Présentation",
+        "texte": "L’Île des Reptiles accueille une société composée notamment de reptiles humanoïdes et de dragons. Shen y a été recueilli après avoir été abandonné."
+      },
+      {
+        "titre": "Attaque",
+        "texte": "Une centaine de soldats masqués attaque le village de l’île avec le Seigneur à l’armure vivante. Le village est détruit par les combats et les flammes."
+      }
+    ]
+  },
+  {
+    "id": "flower-town",
+    "nom": "Flower Town",
+    "resume": "Ville du continent où Shen et Kame doivent chercher des informations sur le Magicien.",
+    "tags": [
+      "lieu",
+      "ville",
+      "continent"
+    ],
+    "image": "images/lieux/flower-town.webp",
+    "imageAlt": "Flower Town",
+    "imageCaption": "Flower Town.",
+    "informations": [
+      {
+        "label": "Type",
+        "valeur": "Ville"
+      },
+      {
+        "label": "Situation",
+        "valeur": "Sur le continent"
+      },
+      {
+        "label": "Objectif connu",
+        "valeur": "Recherche d’informations sur le Magicien"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Mission",
+        "texte": "L’Ancien envoie Shen et Kame à Flower Town pour enquêter sur le Magicien et rechercher Hsysath."
+      },
+      {
+        "titre": "Départ",
+        "texte": "Shen et Kame doivent partir une semaine après l’attaque, afin de laisser leurs blessures guérir."
+      }
+    ]
+  }
+]

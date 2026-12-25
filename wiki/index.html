@@ -272,7 +272,7 @@
         <header>
             <p class="eyebrow">2 Cool 2 Die</p>
             <h1>Wiki</h1>
-            <p class="intro">Retrouve les personnages et les pouvoirs de l’univers.</p>
+            <p class="intro">Retrouve les personnages, les pouvoirs et les lieux de l’univers.</p>
         </header>
 
         <label for="recherche" class="eyebrow">Recherche</label>
@@ -281,6 +281,7 @@
             <button class="filtre" type="button" data-type="tout" aria-pressed="true">Tout</button>
             <button class="filtre" type="button" data-type="personnage" aria-pressed="false">Personnages</button>
             <button class="filtre" type="button" data-type="pouvoir" aria-pressed="false">Pouvoirs</button>
+            <button class="filtre" type="button" data-type="lieu" aria-pressed="false">Lieux</button>
         </div>
         <p id="etat" class="etat" role="status" aria-live="polite">Chargement du wiki…</p>
         <section id="resultats" class="resultats" aria-label="Résultats du wiki"></section>
@@ -293,7 +294,7 @@
         const boutonsFiltres = [...document.querySelectorAll(".filtre")];
         let fiches = [];
         const filtreInitial = new URLSearchParams(location.search).get("type");
-        let filtreActif = filtreInitial === "personnage" || filtreInitial === "pouvoir" ? filtreInitial : "tout";
+        let filtreActif = filtreInitial === "personnage" || filtreInitial === "pouvoir" || filtreInitial === "lieu" ? filtreInitial : "tout";
 
         boutonsFiltres.forEach(bouton => {
             bouton.setAttribute("aria-pressed", String(bouton.dataset.type === filtreActif));
@@ -363,7 +364,7 @@
 
                 const type = document.createElement("span");
                 type.className = "type";
-                type.textContent = fiche.type === "personnage" ? "Personnage" : "Pouvoir";
+                type.textContent = fiche.type === "personnage" ? "Personnage" : fiche.type === "pouvoir" ? "Pouvoir" : "Lieu";
 
                 const lien = document.createElement("a");
                 lien.className = "fiche-lien";
@@ -379,7 +380,7 @@
             }
 
             if (fiches.length === 0) {
-                etat.textContent = "Le wiki est vide pour le moment. Ajoute des fiches dans wiki/wiki.json.";
+                etat.textContent = "Le wiki est vide pour le moment. Ajoute des fiches dans les fichiers JSON de wiki/.";
             } else if (visibles.length === 0) {
                 etat.textContent = "Aucun résultat. Essaie un autre terme ou une autre catégorie.";
             } else {
@@ -398,16 +399,27 @@
         });
         recherche.addEventListener("input", afficherResultats);
 
-        fetch("wiki.json")
-            .then(reponse => {
-                if (!reponse.ok) throw new Error("Impossible de charger wiki.json.");
-                return reponse.json();
-            })
-            .then(wiki => {
-                if (!Array.isArray(wiki.personnages) || !Array.isArray(wiki.pouvoirs)) {
-                    throw new Error("wiki.json doit contenir les collections personnages et pouvoirs.");
-                }
-                for (const [type, collection] of [["personnage", wiki.personnages], ["pouvoir", wiki.pouvoirs]]) {
+        const collections = [
+            ["personnage", "personnages.json"],
+            ["pouvoir", "pouvoirs.json"],
+            ["lieu", "lieux.json"]
+        ];
+
+        Promise.all(collections.map(([type, fichier]) =>
+            fetch(fichier)
+                .then(reponse => {
+                    if (!reponse.ok) throw new Error(`Impossible de charger ${fichier}.`);
+                    return reponse.json();
+                })
+                .then(collection => {
+                    if (!Array.isArray(collection)) {
+                        throw new Error(`${fichier} doit contenir une liste de fiches.`);
+                    }
+                    return [type, fichier, collection];
+                })
+        ))
+            .then(collectionsChargees => {
+                for (const [type, fichier, collection] of collectionsChargees) {
                     const ids = new Set();
                     collection.forEach((fiche, index) => {
                         const emplacement = `${type} n°${index + 1}`;
@@ -418,10 +430,10 @@
                             || !fiche.sections.every(section => section
                                 && typeof section.titre === "string"
                                 && typeof section.texte === "string")) {
-                            throw new Error(`La fiche ${emplacement} est incomplète dans wiki.json.`);
+                            throw new Error(`La fiche ${emplacement} est incomplète dans ${fichier}.`);
                         }
                         if (ids.has(fiche.id)) {
-                            throw new Error(`L’identifiant « ${fiche.id} » est utilisé plusieurs fois dans ${type}s.`);
+                            throw new Error(`L’identifiant « ${fiche.id} » est utilisé plusieurs fois dans ${fichier}.`);
                         }
                         if (fiche.tags !== undefined
                             && (!Array.isArray(fiche.tags) || !fiche.tags.every(tag => typeof tag === "string"))) {
@@ -436,10 +448,9 @@
                         ids.add(fiche.id);
                     });
                 }
-                fiches = [
-                    ...wiki.personnages.map(fiche => ({ ...fiche, type: "personnage" })),
-                    ...wiki.pouvoirs.map(fiche => ({ ...fiche, type: "pouvoir" }))
-                ];
+                fiches = collectionsChargees.flatMap(([type, , collection]) =>
+                    collection.map(fiche => ({ ...fiche, type }))
+                );
                 afficherResultats();
             })
             .catch(erreur => {
