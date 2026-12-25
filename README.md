@@ -13,3 +13,37 @@ Choisissez un chapitre sur la page d’accueil, puis avancez ou reculez avec les
 - `index.html` contient le lecteur.
 - `chapters.json` répertorie les chapitres et l’ordre de leurs pages.
 - `pages/` contient les images du manga.
+- `wiki/` contient le wiki, sa recherche et les fiches des personnages et des pouvoirs.
+
+## Wiki
+
+Ajoutez les fiches dans `wiki/wiki.json`, dans la collection `personnages` ou `pouvoirs`. Chaque fiche doit avoir un `id` unique dans sa collection, un `nom`, un `resume` et une liste `sections` :
+
+```json
+{
+  "id": "nom-de-la-fiche",
+  "nom": "Nom de la fiche",
+  "resume": "Une courte présentation.",
+  "tags": ["mot-cle"],
+  "spoiler": false,
+  "image": "images/nom-de-la-fiche.svg",
+  "illustrations": [
+    {
+      "label": "Forme normale",
+      "image": "images/nom-de-la-fiche.svg",
+      "imageAlt": "Description de l’image",
+      "description": "Légende de cette illustration.",
+      "spoiler": false
+    }
+  ],
+  "informations": [
+    { "label": "Origine", "valeur": "Lieu ou catégorie" },
+    { "label": "Statut", "valeur": "Vivant", "spoiler": true }
+  ],
+  "sections": [
+    { "titre": "Description", "texte": "Le contenu de cette section." }
+  ]
+}
+```
+
+Les `tags`, `spoiler`, `image`, `imageAlt`, `imageCaption`, `illustrations` et `informations` sont facultatifs. Mets `"spoiler": true` sur la fiche pour flouter son image dans les résultats. Pour proposer plusieurs visuels dans la fiche individuelle, ajoute une liste `illustrations` : chaque entrée doit comporter un `label`, un chemin `image` et une `description`, et peut avoir son propre `imageAlt` et `spoiler`. Le lecteur choisit le visuel avec les boutons au-dessus de l’image ; un spoiler doit être révélé séparément pour chaque illustration. Quand `illustrations` est présent, la première entrée est affichée par défaut. Les champs racine `image`, `imageAlt` et `imageCaption` continuent de servir à l’aperçu dans la recherche. Tu peux aussi mettre `"spoiler": true` sur une entrée de `informations` pour en masquer uniquement la valeur ; le lecteur clique sur « SPOILER » pour l’afficher. Les images se placent dans `wiki/images/`; `informations` alimente l’encadré latéral. Les tags servent à la recherche. Les fiches sont accessibles depuis la recherche du wiki, et les sections permettent d’adapter le contenu à chaque personnage ou pouvoir.

@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fiche du wiki de 2 Cool 2 Die.">
+    <title>Fiche — Wiki 2 Cool 2 Die</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --fond: #09090b;
+            --surface: #111114;
+            --bordure: rgba(255, 255, 255, .09);
+            --texte: #f7f7f8;
+            --muted: #a1a1aa;
+            --accent: #e8ff47;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(circle at 15% -10%, rgba(232, 255, 71, .09), transparent 24rem),
+                radial-gradient(circle at 100% 30%, rgba(82, 91, 255, .07), transparent 28rem),
+                var(--fond);
+            color: var(--texte);
+            font: 1rem/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        main {
+            width: min(100% - 40px, 1160px);
+            margin: auto;
+            padding: 38px 0 80px;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .retour {
+            color: var(--muted);
+            font-size: .9rem;
+            text-decoration: none;
+        }
+
+        .retour:hover,
+        .retour:focus-visible {
+            color: var(--accent);
+        }
+
+        article {
+            padding-top: 52px;
+        }
+
+        article::after {
+            display: block;
+            clear: both;
+            content: "";
+        }
+
+        .type {
+            display: inline-flex;
+            margin: 0 0 12px;
+            padding: 5px 10px;
+            border: 1px solid rgba(232, 255, 71, .28);
+            border-radius: 99px;
+            background: rgba(232, 255, 71, .08);
+            color: var(--accent);
+            font-size: .7rem;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.6rem, 9vw, 5rem);
+            line-height: .98;
+            letter-spacing: -.07em;
+        }
+
+        .resume {
+            max-width: 760px;
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+        }
+
+        .infobox {
+            float: right;
+            width: min(100%, 310px);
+            margin: 0 0 28px 34px;
+            overflow: hidden;
+            border: 1px solid var(--bordure);
+            border-radius: 16px;
+            background: linear-gradient(155deg, #19191d, #101013);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+        }
+
+        .infobox-entete {
+            padding: 17px 18px 14px;
+            border-bottom: 1px solid var(--bordure);
+            text-align: center;
+        }
+
+        .infobox-categorie {
+            display: block;
+            color: var(--accent);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .infobox-entete h2 {
+            margin: 4px 0 0;
+            font-size: 1.18rem;
+            line-height: 1.2;
+        }
+
+        .infobox-figure {
+            position: relative;
+            margin: 0;
+            padding: 12px 12px 0;
+        }
+
+        .illustration-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            padding: 0 12px 10px;
+        }
+
+        .illustration-controls[hidden] {
+            display: none;
+        }
+
+        .illustration-button {
+            padding: 6px 10px;
+            border: 1px solid var(--bordure);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--muted);
+            font: inherit;
+            font-size: .72rem;
+            cursor: pointer;
+        }
+
+        .illustration-button[aria-pressed="true"] {
+            border-color: rgba(232, 255, 71, .55);
+            background: rgba(232, 255, 71, .1);
+            color: var(--accent);
+        }
+
+        .illustration-button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .image-wrapper {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: min(100%, 240px);
+            margin: auto;
+            overflow: hidden;
+            border-radius: 10px;
+            background: var(--surface);
+        }
+
+        .image-placeholder {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+        }
+
+        .infobox-figure img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 240px;
+            object-fit: contain;
+            background: var(--surface);
+        }
+
+        .image-spoiler {
+            filter: blur(28px);
+            transform: scale(1.16);
+        }
+
+        .spoiler-toggle {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            padding: 16px;
+            border: 0;
+            background: rgba(9, 9, 11, .78);
+            color: var(--texte);
+            font: inherit;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: .24em;
+            text-align: center;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+        }
+
+        .spoiler-toggle[hidden] {
+            display: none;
+        }
+
+        .spoiler-toggle:hover,
+        .spoiler-toggle:focus-visible {
+            background: rgba(9, 9, 11, .84);
+            color: var(--accent);
+        }
+
+        .image-placeholder {
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(232, 255, 71, .12), transparent 38%),
+                var(--surface);
+            color: var(--muted);
+            font-size: .85rem;
+            text-align: center;
+        }
+
+        .infobox-figure figcaption {
+            padding: 8px 4px 0;
+            color: var(--muted);
+            font-size: .72rem;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .infobox-informations {
+            display: grid;
+            grid-template-columns: minmax(78px, .75fr) 1.25fr;
+            gap: 0 12px;
+            margin: 12px 16px 16px;
+            font-size: .83rem;
+        }
+
+        .infobox-informations dt,
+        .infobox-informations dd {
+            margin: 0;
+            padding: 9px 0;
+            border-top: 1px solid var(--bordure);
+        }
+
+        .infobox-informations dt {
+            color: var(--muted);
+        }
+
+        .infobox-informations dd {
+            color: var(--texte);
+            font-weight: 650;
+        }
+
+        .infobox-informations dd.information-spoiler {
+            position: relative;
+            min-width: 0;
+            min-height: 36px;
+        }
+
+        .information-spoiler-button {
+            position: absolute;
+            inset: 4px 0;
+            width: 100%;
+            border: 1px solid rgba(232, 255, 71, .22);
+            border-radius: 5px;
+            background: rgba(9, 9, 11, .9);
+            color: var(--texte);
+            font: inherit;
+            font-size: .65rem;
+            font-weight: 900;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .information-spoiler-button:hover,
+        .information-spoiler-button:focus-visible {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .sections {
+            margin-top: 30px;
+        }
+
+        .section {
+            margin: 0 0 27px;
+            padding: 0 0 24px;
+            border-bottom: 1px solid var(--bordure);
+        }
+
+        .section h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+            letter-spacing: -.025em;
+        }
+
+        .section p {
+            margin: 0;
+            color: #dedee2;
+            white-space: pre-line;
+        }
+
+        .etat {
+            margin-top: 28px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 720px) {
+            main {
+                width: min(100% - 28px, 1160px);
+                padding-top: 24px;
+            }
+
+            article {
+                padding-top: 42px;
+            }
+
+            .infobox {
+                float: none;
+                width: 100%;
+                max-width: 430px;
+                margin: 26px 0 30px;
+            }
+
+            .sections {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <a id="retour" class="retour" href="./">← Retour au wiki</a>
+        <article id="fiche" hidden>
+            <header class="entete-fiche">
+                <p id="type" class="type"></p>
+                <h1 id="nom"></h1>
+                <p id="resume" class="resume"></p>
+            </header>
+            <aside class="infobox" aria-label="Informations principales de la fiche">
+                <div class="infobox-entete">
+                    <span id="infobox-type" class="infobox-categorie"></span>
+                    <h2 id="infobox-nom"></h2>
+                </div>
+                <figure class="infobox-figure">
+                    <div id="illustration-controls" class="illustration-controls" role="group" aria-label="Choisir une illustration" hidden></div>
+                    <div class="image-wrapper">
+                        <div id="image-placeholder" class="image-placeholder">Illustration à ajouter</div>
+                    </div>
+                    <figcaption id="image-legende" hidden></figcaption>
+                </figure>
+                <dl id="infobox-informations" class="infobox-informations"></dl>
+            </aside>
+            <div id="sections" class="sections"></div>
+        </article>
+        <p id="etat" class="etat" role="status" aria-live="polite">Chargement de la fiche…</p>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const type = params.get("type");
+        const id = params.get("id");
+        const etat = document.getElementById("etat");
+        const retour = document.getElementById("retour");
+        const collections = {
+            personnage: "personnages",
+            pouvoir: "pouvoirs"
+        };
+
+        if (type === "personnage" || type === "pouvoir") {
+            retour.href = `./index.html?type=${encodeURIComponent(type)}`;
+        }
+
+        fetch("wiki.json")
+            .then(reponse => {
+                if (!reponse.ok) throw new Error("Impossible de charger wiki.json.");
+                return reponse.json();
+            })
+            .then(wiki => {
+                if (!collections[type] || !id) {
+                    throw new Error("Lien de fiche invalide.");
+                }
+                const fiches = wiki[collections[type]];
+                if (!Array.isArray(fiches)) {
+                    throw new Error(`La collection ${collections[type]} est absente de wiki.json.`);
+                }
+                const fiche = fiches.find(element => element.id === id);
+                if (!fiche) throw new Error("Cette fiche n’existe pas.");
+                if (!fiche.nom || !fiche.resume || !Array.isArray(fiche.sections)) {
+                    throw new Error("Cette fiche est incomplète dans wiki.json.");
+                }
+                if (fiche.spoiler !== undefined && typeof fiche.spoiler !== "boolean") {
+                    throw new Error(`Le champ spoiler de la fiche « ${fiche.nom} » doit être true ou false.`);
+                }
+                if (fiche.image !== undefined && typeof fiche.image !== "string") {
+                    throw new Error(`Le champ image de la fiche « ${fiche.nom} » doit être un chemin texte.`);
+                }
+
+                document.title = `${fiche.nom} — Wiki 2 Cool 2 Die`;
+                const nomType = type === "personnage" ? "Personnage" : "Pouvoir";
+                document.getElementById("type").textContent = nomType;
+                document.getElementById("nom").textContent = fiche.nom;
+                document.getElementById("resume").textContent = fiche.resume;
+                document.getElementById("infobox-type").textContent = nomType;
+                document.getElementById("infobox-nom").textContent = fiche.nom;
+
+                if (fiche.illustrations !== undefined && (!Array.isArray(fiche.illustrations) || fiche.illustrations.length === 0)) {
+                    throw new Error(`Les illustrations de la fiche « ${fiche.nom} » doivent être une liste non vide.`);
+                }
+                const illustrations = fiche.illustrations || (fiche.image ? [{
+                    label: "Illustration",
+                    image: fiche.image,
+                    imageAlt: fiche.imageAlt,
+                    description: fiche.imageCaption,
+                    spoiler: fiche.spoiler
+                }] : []);
+                for (const illustration of illustrations) {
+                    if (!illustration || typeof illustration.label !== "string" || !illustration.label.trim() ||
+                        typeof illustration.image !== "string" || !illustration.image.trim() ||
+                        typeof illustration.description !== "string" || !illustration.description.trim()) {
+                        throw new Error(`Une illustration de la fiche « ${fiche.nom} » doit avoir un libellé, un chemin d’image et une description.`);
+                    }
+                    for (const champ of ["imageAlt"]) {
+                        if (illustration[champ] !== undefined && typeof illustration[champ] !== "string") {
+                            throw new Error(`Le champ ${champ} d’une illustration de la fiche « ${fiche.nom} » doit être du texte.`);
+                        }
+                    }
+                    if (illustration.spoiler !== undefined && typeof illustration.spoiler !== "boolean") {
+                        throw new Error(`Le champ spoiler d’une illustration de la fiche « ${fiche.nom} » doit être true ou false.`);
+                    }
+                }
+
+                const wrapper = document.querySelector(".image-wrapper");
+                const legende = document.getElementById("image-legende");
+                const controlesIllustrations = document.getElementById("illustration-controls");
+                const boutonsIllustrations = [];
+                const afficherIllustration = (illustration, boutonActif) => {
+                    const spoiler = illustration.spoiler === true;
+                    const alt = illustration.imageAlt || `Illustration de ${fiche.nom} — ${illustration.label}`;
+                    const image = document.createElement("img");
+                    image.src = illustration.image;
+                    image.loading = "lazy";
+                    image.alt = spoiler ? "Illustration masquée" : alt;
+                    if (spoiler) image.classList.add("image-spoiler");
+                    image.addEventListener("error", () => {
+                        if (image.parentElement !== wrapper) return;
+                        const placeholder = document.createElement("div");
+                        placeholder.className = "image-placeholder";
+                        placeholder.textContent = "Illustration indisponible";
+                        wrapper.replaceChildren(placeholder);
+                    }, { once: true });
+
+                    wrapper.replaceChildren(image);
+                    if (spoiler) {
+                        const reveler = document.createElement("button");
+                        reveler.className = "spoiler-toggle";
+                        reveler.type = "button";
+                        reveler.textContent = "Spoiler";
+                        reveler.setAttribute("aria-label", `Afficher l’illustration : ${illustration.label}`);
+                        reveler.addEventListener("click", () => {
+                            image.classList.remove("image-spoiler");
+                            image.alt = alt;
+                            reveler.remove();
+                        }, { once: true });
+                        wrapper.append(reveler);
+                    }
+
+                    legende.textContent = illustration.description || "";
+                    legende.hidden = !illustration.description;
+                    for (const bouton of boutonsIllustrations) {
+                        bouton.setAttribute("aria-pressed", String(bouton === boutonActif));
+                    }
+                };
+
+                if (illustrations.length > 1) {
+                    controlesIllustrations.hidden = false;
+                    illustrations.forEach((illustration, index) => {
+                        const bouton = document.createElement("button");
+                        bouton.className = "illustration-button";
+                        bouton.type = "button";
+                        bouton.textContent = illustration.label;
+                        bouton.setAttribute("aria-pressed", "false");
+                        bouton.addEventListener("click", () => afficherIllustration(illustration, bouton));
+                        controlesIllustrations.append(bouton);
+                        boutonsIllustrations.push(bouton);
+                        if (index === 0) afficherIllustration(illustration, bouton);
+                    });
+                } else if (illustrations.length === 1) {
+                    afficherIllustration(illustrations[0], null);
+                }
+
+                const informations = document.getElementById("infobox-informations");
+                if (fiche.informations !== undefined && !Array.isArray(fiche.informations)) {
+                    throw new Error(`Les informations principales de la fiche « ${fiche.nom} » doivent être une liste.`);
+                }
+                for (const information of fiche.informations || []) {
+                    if (!information || typeof information.label !== "string" || typeof information.valeur !== "string") {
+                        throw new Error(`Une information principale de la fiche « ${fiche.nom} » est incomplète.`);
+                    }
+                    if (information.spoiler !== undefined && typeof information.spoiler !== "boolean") {
+                        throw new Error(`Le champ spoiler de l’information « ${information.label} » doit être true ou false.`);
+                    }
+                    const label = document.createElement("dt");
+                    label.textContent = information.label;
+                    const valeur = document.createElement("dd");
+                    if (information.spoiler === true) {
+                        valeur.className = "information-spoiler";
+
+                        const reveler = document.createElement("button");
+                        reveler.className = "information-spoiler-button";
+                        reveler.type = "button";
+                        reveler.textContent = "Spoiler";
+                        reveler.setAttribute("aria-label", `Afficher l’information masquée : ${information.label}`);
+                        reveler.addEventListener("click", () => {
+                            valeur.classList.remove("information-spoiler");
+                            valeur.textContent = information.valeur;
+                        }, { once: true });
+
+                        valeur.append(reveler);
+                    } else {
+                        valeur.textContent = information.valeur;
+                    }
+                    informations.append(label, valeur);
+                }
+
+                const sections = document.getElementById("sections");
+                for (const contenu of fiche.sections) {
+                    if (!contenu.titre || typeof contenu.texte !== "string") {
+                        throw new Error(`Une section de la fiche « ${fiche.nom} » est incomplète.`);
+                    }
+                    const section = document.createElement("section");
+                    section.className = "section";
+                    const titre = document.createElement("h2");
+                    titre.textContent = contenu.titre;
+                    const texte = document.createElement("p");
+                    texte.textContent = contenu.texte;
+                    section.append(titre, texte);
+                    sections.append(section);
+                }
+
+                etat.hidden = true;
+                document.getElementById("fiche").hidden = false;
+            })
+            .catch(erreur => {
+                etat.textContent = `Erreur : ${erreur.message}`;
+            });
+    </script>
+</body>
+
+</html>

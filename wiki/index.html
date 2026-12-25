@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Wiki de 2 Cool 2 Die : personnages et pouvoirs.">
+    <title>Wiki — 2 Cool 2 Die</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --fond: #09090b;
+            --surface: #111114;
+            --surface-2: #18181c;
+            --bordure: rgba(255, 255, 255, .09);
+            --texte: #f7f7f8;
+            --muted: #a1a1aa;
+            --accent: #e8ff47;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(circle at 15% -10%, rgba(232, 255, 71, .09), transparent 24rem),
+                radial-gradient(circle at 100% 30%, rgba(82, 91, 255, .07), transparent 28rem),
+                var(--fond);
+            color: var(--texte);
+            font: 1rem/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        main {
+            width: min(100% - 40px, 1000px);
+            margin: auto;
+            padding: 38px 0 80px;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .retour {
+            color: var(--muted);
+            font-size: .9rem;
+            text-decoration: none;
+        }
+
+        .retour:hover,
+        .retour:focus-visible {
+            color: var(--accent);
+        }
+
+        header {
+            padding: 52px 0 32px;
+            border-bottom: 1px solid var(--bordure);
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: var(--accent);
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.8rem, 9vw, 5.5rem);
+            line-height: .95;
+            letter-spacing: -.07em;
+        }
+
+        .intro {
+            max-width: 600px;
+            margin: 18px 0 0;
+            color: var(--muted);
+        }
+
+        .recherche {
+            display: block;
+            width: 100%;
+            min-height: 54px;
+            margin: 28px 0 16px;
+            padding: 0 17px;
+            border: 1px solid var(--bordure);
+            border-radius: 12px;
+            outline: none;
+            background: var(--surface);
+            color: var(--texte);
+            font: inherit;
+        }
+
+        .recherche:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(232, 255, 71, .12);
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .filtre {
+            min-height: 38px;
+            padding: 0 14px;
+            border: 1px solid var(--bordure);
+            border-radius: 99px;
+            background: var(--surface);
+            color: var(--muted);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .filtre[aria-pressed="true"] {
+            border-color: var(--accent);
+            background: rgba(232, 255, 71, .1);
+            color: var(--accent);
+        }
+
+        .resultats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 14px;
+        }
+
+        .fiche {
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid var(--bordure);
+            border-radius: 16px;
+            background: linear-gradient(145deg, var(--surface-2), var(--surface));
+            transition: transform .18s ease, border-color .18s ease;
+        }
+
+        .fiche:hover,
+        .fiche:focus-within {
+            transform: translateY(-3px);
+            border-color: rgba(232, 255, 71, .42);
+        }
+
+        .image-apercu {
+            position: relative;
+            width: min(100%, 220px);
+            height: 132px;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: var(--surface);
+        }
+
+        .image-apercu img {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .image-apercu-placeholder {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 16px;
+            background: radial-gradient(circle at 50% 40%, rgba(232, 255, 71, .12), transparent 55%);
+            color: var(--muted);
+            font-size: .82rem;
+            text-align: center;
+        }
+
+        .image-spoiler {
+            filter: blur(28px);
+            transform: scale(1.16);
+        }
+
+        .spoiler-toggle {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            padding: 16px;
+            border: 0;
+            background: rgba(9, 9, 11, .78);
+            color: var(--texte);
+            font: inherit;
+            font-size: clamp(1.2rem, 4vw, 1.7rem);
+            font-weight: 950;
+            letter-spacing: .24em;
+            text-align: center;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+        }
+
+        .spoiler-toggle:hover,
+        .spoiler-toggle:focus-visible {
+            background: rgba(9, 9, 11, .84);
+            color: var(--accent);
+        }
+
+        .type {
+            color: var(--accent);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .fiche h2 {
+            margin: 7px 0;
+            font-size: 1.4rem;
+            line-height: 1.15;
+        }
+
+        .fiche-lien {
+            display: block;
+            text-decoration: none;
+        }
+
+        .fiche-lien:hover h2,
+        .fiche-lien:focus-visible h2 {
+            color: var(--accent);
+        }
+
+        .fiche p,
+        .etat {
+            color: var(--muted);
+        }
+
+        .fiche p {
+            margin: 0;
+        }
+
+        .etat {
+            padding: 20px 0;
+        }
+
+        @media (max-width: 560px) {
+            main {
+                width: min(100% - 28px, 1000px);
+                padding-top: 24px;
+            }
+
+            header {
+                padding-top: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <a class="retour" href="../">← Retour au site</a>
+        <header>
+            <p class="eyebrow">2 Cool 2 Die</p>
+            <h1>Wiki</h1>
+            <p class="intro">Retrouve les personnages et les pouvoirs de l’univers.</p>
+        </header>
+
+        <label for="recherche" class="eyebrow">Recherche</label>
+        <input id="recherche" class="recherche" type="search" placeholder="Nom, description, mot-clé…" autocomplete="off">
+        <div class="filtres" role="group" aria-label="Filtrer par catégorie">
+            <button class="filtre" type="button" data-type="tout" aria-pressed="true">Tout</button>
+            <button class="filtre" type="button" data-type="personnage" aria-pressed="false">Personnages</button>
+            <button class="filtre" type="button" data-type="pouvoir" aria-pressed="false">Pouvoirs</button>
+        </div>
+        <p id="etat" class="etat" role="status" aria-live="polite">Chargement du wiki…</p>
+        <section id="resultats" class="resultats" aria-label="Résultats du wiki"></section>
+    </main>
+
+    <script>
+        const recherche = document.getElementById("recherche");
+        const resultats = document.getElementById("resultats");
+        const etat = document.getElementById("etat");
+        const boutonsFiltres = [...document.querySelectorAll(".filtre")];
+        let fiches = [];
+        const filtreInitial = new URLSearchParams(location.search).get("type");
+        let filtreActif = filtreInitial === "personnage" || filtreInitial === "pouvoir" ? filtreInitial : "tout";
+
+        boutonsFiltres.forEach(bouton => {
+            bouton.setAttribute("aria-pressed", String(bouton.dataset.type === filtreActif));
+        });
+
+        function normaliser(texte) {
+            return String(texte || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLocaleLowerCase("fr");
+        }
+
+        function afficherResultats() {
+            const terme = normaliser(recherche.value.trim());
+            const visibles = fiches.filter(fiche => {
+                if (filtreActif !== "tout" && fiche.type !== filtreActif) return false;
+                const texte = normaliser([
+                    fiche.nom,
+                    fiche.resume,
+                    ...(fiche.tags || []),
+                    ...(fiche.sections || []).flatMap(section => [section.titre, section.texte])
+                ].join(" "));
+                return texte.includes(terme);
+            });
+
+            resultats.replaceChildren();
+            for (const fiche of visibles) {
+                const carte = document.createElement("article");
+                carte.className = "fiche";
+
+                const apercu = document.createElement("div");
+                apercu.className = "image-apercu";
+                if (typeof fiche.image === "string" && fiche.image.trim()) {
+                    const image = document.createElement("img");
+                    image.src = fiche.image;
+                    image.alt = fiche.spoiler === true ? "Illustration masquée" : (fiche.imageAlt || `Illustration de ${fiche.nom}`);
+                    image.loading = "lazy";
+                    if (fiche.spoiler === true) image.classList.add("image-spoiler");
+                    apercu.append(image);
+
+                    if (fiche.spoiler === true) {
+                        const reveler = document.createElement("button");
+                        reveler.className = "spoiler-toggle";
+                        reveler.type = "button";
+                        reveler.textContent = "Spoiler";
+                        reveler.setAttribute("aria-label", "Spoiler : illustration masquée");
+                        reveler.addEventListener("click", () => {
+                            image.classList.remove("image-spoiler");
+                            image.alt = fiche.imageAlt || `Illustration de ${fiche.nom}`;
+                            reveler.remove();
+                        }, { once: true });
+                        apercu.append(reveler);
+                    }
+
+                    image.addEventListener("error", () => {
+                        const placeholder = document.createElement("div");
+                        placeholder.className = "image-apercu-placeholder";
+                        placeholder.textContent = "Illustration indisponible";
+                        apercu.replaceChildren(placeholder);
+                    }, { once: true });
+                } else {
+                    const placeholder = document.createElement("div");
+                    placeholder.className = "image-apercu-placeholder";
+                    placeholder.textContent = "Aucune illustration";
+                    apercu.append(placeholder);
+                }
+
+                const type = document.createElement("span");
+                type.className = "type";
+                type.textContent = fiche.type === "personnage" ? "Personnage" : "Pouvoir";
+
+                const lien = document.createElement("a");
+                lien.className = "fiche-lien";
+                lien.href = `fiche.html?type=${encodeURIComponent(fiche.type)}&id=${encodeURIComponent(fiche.id)}`;
+                const nom = document.createElement("h2");
+                nom.textContent = fiche.nom;
+
+                const resume = document.createElement("p");
+                resume.textContent = fiche.resume;
+                lien.append(nom, resume);
+                carte.append(apercu, type, lien);
+                resultats.append(carte);
+            }
+
+            if (fiches.length === 0) {
+                etat.textContent = "Le wiki est vide pour le moment. Ajoute des fiches dans wiki/wiki.json.";
+            } else if (visibles.length === 0) {
+                etat.textContent = "Aucun résultat. Essaie un autre terme ou une autre catégorie.";
+            } else {
+                etat.textContent = `${visibles.length} fiche${visibles.length === 1 ? "" : "s"}`;
+            }
+        }
+
+        boutonsFiltres.forEach(bouton => {
+            bouton.addEventListener("click", () => {
+                filtreActif = bouton.dataset.type;
+                boutonsFiltres.forEach(option => {
+                    option.setAttribute("aria-pressed", String(option === bouton));
+                });
+                afficherResultats();
+            });
+        });
+        recherche.addEventListener("input", afficherResultats);
+
+        fetch("wiki.json")
+            .then(reponse => {
+                if (!reponse.ok) throw new Error("Impossible de charger wiki.json.");
+                return reponse.json();
+            })
+            .then(wiki => {
+                if (!Array.isArray(wiki.personnages) || !Array.isArray(wiki.pouvoirs)) {
+                    throw new Error("wiki.json doit contenir les collections personnages et pouvoirs.");
+                }
+                for (const [type, collection] of [["personnage", wiki.personnages], ["pouvoir", wiki.pouvoirs]]) {
+                    const ids = new Set();
+                    collection.forEach((fiche, index) => {
+                        const emplacement = `${type} n°${index + 1}`;
+                        if (!fiche || typeof fiche.id !== "string" || !fiche.id.trim()
+                            || typeof fiche.nom !== "string" || !fiche.nom.trim()
+                            || typeof fiche.resume !== "string" || !fiche.resume.trim()
+                            || !Array.isArray(fiche.sections)
+                            || !fiche.sections.every(section => section
+                                && typeof section.titre === "string"
+                                && typeof section.texte === "string")) {
+                            throw new Error(`La fiche ${emplacement} est incomplète dans wiki.json.`);
+                        }
+                        if (ids.has(fiche.id)) {
+                            throw new Error(`L’identifiant « ${fiche.id} » est utilisé plusieurs fois dans ${type}s.`);
+                        }
+                        if (fiche.tags !== undefined
+                            && (!Array.isArray(fiche.tags) || !fiche.tags.every(tag => typeof tag === "string"))) {
+                            throw new Error(`Les mots-clés de la fiche « ${fiche.nom} » doivent être une liste de textes.`);
+                        }
+                        if (fiche.spoiler !== undefined && typeof fiche.spoiler !== "boolean") {
+                            throw new Error(`Le champ spoiler de la fiche « ${fiche.nom} » doit être true ou false.`);
+                        }
+                        if (fiche.image !== undefined && typeof fiche.image !== "string") {
+                            throw new Error(`Le champ image de la fiche « ${fiche.nom} » doit être un chemin texte.`);
+                        }
+                        ids.add(fiche.id);
+                    });
+                }
+                fiches = [
+                    ...wiki.personnages.map(fiche => ({ ...fiche, type: "personnage" })),
+                    ...wiki.pouvoirs.map(fiche => ({ ...fiche, type: "pouvoir" }))
+                ];
+                afficherResultats();
+            })
+            .catch(erreur => {
+                etat.textContent = `Erreur : ${erreur.message}`;
+            });
+    </script>
+</body>
+
+</html>

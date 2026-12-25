@@ -113,6 +113,14 @@
             letter-spacing: .12em;
         }
 
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
         .grille {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -217,7 +225,6 @@
             justify-content: center;
             width: fit-content;
             min-height: 42px;
-            margin-top: 18px;
             padding: 0 16px;
             border: 1px solid var(--accent);
             border-radius: 10px;
@@ -231,6 +238,10 @@
 
         .reprendre:hover {
             transform: translateY(-2px);
+        }
+
+        .lien-wiki {
+            margin-left: auto;
         }
 
         .lecteur-header {
@@ -750,7 +761,10 @@
                         <p class="eyebrow">Bande dessinée originale</p>
                         <h1>${TITRE}</h1>
                         <p class="resume">${RESUME}</p>
-                        ${avancement ? `<a class="reprendre" href="#${avancement.chapitre}-${avancement.page}">Reprendre · Chapitre ${avancement.chapitre}, page ${avancement.page}</a>` : ""}
+                        <div class="hero-actions">
+                            ${avancement ? `<a class="reprendre" href="#${avancement.chapitre}-${avancement.page}">Reprendre · Chapitre ${avancement.chapitre}, page ${avancement.page}</a>` : ""}
+                            <a class="reprendre lien-wiki" href="wiki/">Explorer le wiki</a>
+                        </div>
                     </div>
                     <div class="compteur"><div><strong>${CHAPITRES.length}</strong><span>chapitres</span></div></div>
                 </header>
