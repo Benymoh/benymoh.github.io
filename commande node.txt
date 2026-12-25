@@ -1,1 +1,0 @@
-node -e "require('http').createServer((q,r)=>{const fs=require('fs'),p=require('path'),u=new URL(q.url,'http://localhost').pathname;let f=p.join(process.cwd(),decodeURIComponent(u==='/'?'index.html':u.slice(1)));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'Content-Type':e?'text/plain':'text/html'});r.end(e?'Not found':b)})}).listen(5500,'127.0.0.1')"
