@@ -89,6 +89,14 @@
       {
         "titre": "Arrivée à Flower Town",
         "texte": "Avec Kame, Shen arrive à Flower Town pour enquêter sur le Magicien et retrouver Hsysath. Après avoir dépensé une partie de leur argent en vêtements et en arme, ils acceptent de participer à la ligue de combats clandestins afin de pouvoir manger."
+      },
+      {
+        "titre": "Ligue de combat",
+        "texte": "Portant le numéro 13, Shen participe à la 24e édition de la Ligue de combat. Attaqué par le numéro 6, dont le pouvoir gangrène la peau, il s’arrache la partie touchée et met son adversaire en fuite. En phase finale, il affronte Jaguar alors qu’il est déjà blessé. Jaguar met fin au combat et refuse de considérer cela comme une véritable victoire."
+      },
+      {
+        "titre": "Phase finale et alliance",
+        "texte": "En plein tournoi, Shen annonce qu’il s’en prendra au Magicien, puis appelle publiquement Hsysath. Avec Jaguar, Fox et Kame, il forme une entente pour partager des informations. Il participe ensuite à la victoire contre Bagha Rogue en faisant semblant d’être hors de combat avant de porter une attaque surprise."
       }
     ]
   },
@@ -142,11 +150,15 @@
       },
       {
         "titre": "Style de combat",
-        "texte": "Kame maîtrise le Reptiloku et peut cracher du feu. Il utilise également sa force physique pour lancer de lourds objets."
+        "texte": "Kame maîtrise le Reptiloku et peut cracher du feu. Il utilise également sa force physique pour lancer de lourds objets. Pendant le tournoi, il utilise notamment le Rayon du Dragon, la Boule de feu du Dragon et les Fire Knives."
       },
       {
         "titre": "Arrivée à Flower Town",
         "texte": "Avec Shen, Kame arrive à Flower Town pour enquêter sur le Magicien. Ils participent ensuite à la ligue de combats clandestins proposée par Zakx afin de gagner de l’argent."
+      },
+      {
+        "titre": "Ligue de combat",
+        "texte": "Portant le numéro 9, Kame élimine le numéro 10 avec le Rayon du Dragon. En phase finale, il protège Shen face à Bagha Rogue, simule son K.O. avec lui et lance les Fire Knives. Leur plan, complété par Fox, permet de vaincre Bagha Rogue."
       }
     ]
   },
@@ -312,6 +324,14 @@
       {
         "titre": "Objectif de l’enquête",
         "texte": "Shen et Kame doivent chercher des informations sur le Magicien à Flower Town, à la demande de l’Ancien."
+      },
+      {
+        "titre": "Sigle de sang",
+        "texte": "Wolf trace avec le sang de Fox un sigle destiné à confirmer sa mort auprès du Magicien. Sur l’île des Reptiles, l’Ancien associe également un « sigle de sang » au Magicien."
+      },
+      {
+        "titre": "Tête mise à prix",
+        "texte": "Le Magicien est présenté comme le criminel le plus recherché du monde. Sa tête est mise à prix à plusieurs millions de zens."
       }
     ]
   },
@@ -337,7 +357,7 @@
         "valeur": "Parrain"
       },
       {
-        "label": "Famille",
+        "label": "Organisation",
         "valeur": "Red Cross"
       },
       {
@@ -378,7 +398,7 @@
         "label": "Espèce",
         "valeur": "Humain"
       },
-            {
+      {
         "label": "Âge",
         "valeur": "21 ans"
       },
@@ -414,7 +434,11 @@
       },
       {
         "titre": "Voyage vers Flower Town",
-        "texte": "Guéri par Saba, Fox reçoit de Jaguar une arme nommée Pétunia. Avec Jaguar, il quitte Agbara pour rejoindre Flower Town et poursuivre sa vengeance."
+        "texte": "Guéri par Saba, Fox accepte que Jaguar lui serve de guide. Saba lui confie Pétunia, l’arme de Jaguar, pour qu’il la lui rapporte. Les deux hommes quittent ensuite Agbara pour Flower Town, où Fox compte poursuivre sa vengeance."
+      },
+      {
+        "titre": "Ligue de combat",
+        "texte": "À Flower Town, Fox rejoint la Ligue de combat et porte le numéro 5. Craignant d’être reconnu par Nile Viper, il se dissimule sous le poncho d’un autre candidat. Il observe ses adversaires, s’allie avec Shen et Kame contre Bagha Rogue et remarque que le tir de Bruce Fury a affecté l’équilibre de ce dernier."
       }
     ]
   },
@@ -460,6 +484,14 @@
       {
         "titre": "Relation avec Fox",
         "texte": "Jaguar propose à Fox de lui servir de guide dans le désert. Les deux quittent ensuite Agbara pour Flower Town."
+      },
+      {
+        "titre": "Ligue de combat",
+        "texte": "Sous le numéro 4, Jaguar élimine notamment les numéros 7 et 2. En phase finale, il domine Shen, mais découvre que celui-ci était blessé avant le combat et refuse d’en tirer une véritable victoire. Il décide ensuite d’affronter seul Mr. Mèche."
+      },
+      {
+        "titre": "Style et principes",
+        "texte": "Jaguar utilise notamment le Desert Punch. Il explique ne disposer que de la moitié de sa force sans son arme. Il évite de frapper un adversaire à terre, sauf pour l’achever, et ne veut pas tirer de mérite d’un combat contre un ennemi affaibli."
       }
     ]
   },
@@ -490,7 +522,7 @@
       },
       {
         "label": "Pouvoir",
-        "valeur": "Pouvoir de Saba"
+        "valeur": "Guérison"
       }
     ],
     "sections": [
@@ -505,6 +537,302 @@
       {
         "titre": "Départ de Fox",
         "texte": "Saba demande à Fox de rapporter Pétunia à Jaguar, puis lui souhaite bon voyage lorsqu’il quitte Agbara avec celui-ci."
+      }
+    ]
+  },
+  {
+    "id": "zakx",
+    "nom": "Zakx",
+    "resume": "Recruteur de combattants pour la Ligue de combat de Flower Town.",
+    "tags": [
+      "personnage",
+      "recruteur"
+    ],
+    "spoiler": false,
+    "image": "images/personnages/zakx.webp",
+    "imageAlt": "Zakx",
+    "imageCaption": "Zakx.",
+    "illustrations": [
+      {
+        "label": "Forme normale",
+        "image": "images/personnages/zakx.webp",
+        "imageAlt": "Zakx",
+        "description": "Zakx, au chapitre 27.",
+        "spoiler": false
+      },
+      {
+        "label": "Transformation",
+        "image": "images/personnages/zakx-transformation.webp",
+        "imageAlt": "Zakx transformé",
+        "description": "Zakx transformé.",
+        "spoiler": true
+      }
+    ],
+    "informations": [
+      {
+        "label": "Rôle",
+        "valeur": "Recruteur"
+      },
+      {
+        "label": "Lieu",
+        "valeur": "Flower Town"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Recrutement",
+        "texte": "Zakx aborde Shen et Kame à Flower Town et leur propose de combattre pour gagner de quoi manger et de l’argent."
+      },
+      {
+        "titre": "Pendant le tournoi",
+        "texte": "Il accompagne le présentateur Deem Crack et reconnaît Bruce Fury, un ancien champion qu’il suivait autrefois. Shen lui confie son épée avant les combats."
+      }
+    ]
+  },
+  {
+    "id": "hsysath",
+    "nom": "Hsysath",
+    "resume": "Dragon ayant quitté l’île des Reptiles, recherché par Shen et Kame.",
+    "tags": [
+      "personnage",
+      "dragon"
+    ],
+    "spoiler": false,
+    "image": "images/personnages/hsysath.webp",
+    "imageAlt": "Hsysath",
+    "imageCaption": "Hsysath.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Dragon"
+      },
+      {
+        "label": "Origine",
+        "valeur": "Île des Reptiles"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Recherche",
+        "texte": "Hsysath a quitté l’île depuis des mois. L’Ancien charge Shen et Kame de le retrouver pour le prévenir de l’attaque."
+      },
+      {
+        "titre": "Réaction de Black Bart",
+        "texte": "Lorsque Shen crie son nom dans l’arène, Black Bart réagit et ordonne qu’on ne touche pas encore à Shen ni à Kame."
+      }
+    ]
+  },
+  {
+    "id": "nile-viper",
+    "nom": "Nile Viper",
+    "resume": "Parrain de la famille Viper, rivale de la Red Cross.",
+    "tags": [
+      "personnage",
+      "ennemi",
+      "mafieux"
+    ],
+    "spoiler": false,
+    "image": "images/personnages/nile-viper.webp",
+    "imageAlt": "Nile Viper",
+    "imageCaption": "Nile Viper, dans le chapitre 28.",
+    "informations": [
+      {
+        "label": "Titre",
+        "valeur": "Parrain"
+      },
+      {
+        "label": "Famille",
+        "valeur": "Viper"
+      },
+      {
+        "label": "Rôle",
+        "valeur": "Gestion des paris de la Ligue de combat"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Rivalité avec la Red Cross",
+        "texte": "Marshall Wolf cherche à anéantir Nile Viper et sa famille. Fox craint que Nile, ignorant sa rupture avec Wolf, tente de le tuer."
+      },
+      {
+        "titre": "Ligue de combat",
+        "texte": "La famille Viper gère les paris du tournoi. Bruce Fury demande que ses gains soient versés à Nile Viper pour régler ses dettes."
+      }
+    ]
+  },
+  {
+    "id": "black-bart",
+    "nom": "Black Bart",
+    "resume": "Homme dont les subordonnés fournissent les pouvoirs utilisés dans l’arène.",
+    "tags": [
+      "personnage",
+      "organisateur"
+    ],
+    "spoiler": false,
+    "image": "images/personnages/black-bart.webp",
+    "imageAlt": "Black Bart",
+    "imageCaption": "Black Bart.",
+    "informations": [
+      {
+        "label": "Rôle",
+        "valeur": "Fournisseur des pouvoirs de la Ligue de combat, par l’intermédiaire de ses hommes"
+      },
+      {
+        "label": "Subordonnés",
+        "valeur": "Bean et Raza"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Ligue de combat",
+        "texte": "Black Bart assiste au tournoi aux côtés de Nile Viper. Il accepte le départ de Bruce Fury, dont le pouvoir ne l’intéresse pas."
+      },
+      {
+        "titre": "Intérêt pour Shen et Kame",
+        "texte": "Après avoir entendu le nom de Hsysath, il ordonne à Bean et Raza de ne pas toucher à Shen ni à Kame tant que Shen n’a pas montré son pouvoir, en précisant qu’il n’en possède peut-être pas encore."
+      }
+    ]
+  },
+  {
+    "id": "bruce-fury",
+    "nom": "Bruce Fury",
+    "resume": "Ancien champion de combat au passé criminel, capable de manipuler le son.",
+    "tags": [
+      "personnage",
+      "combattant",
+      "utilisateur"
+    ],
+    "spoiler": true,
+    "image": "images/personnages/bruce-fury.webp",
+    "imageAlt": "Bruce Fury",
+    "imageCaption": "Bruce Fury.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Humain"
+      },
+      {
+        "label": "Pouvoir",
+        "valeur": "Manipulation des ondes sonores"
+      },
+      {
+        "label": "Numéro au tournoi",
+        "valeur": "12"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Passé",
+        "texte": "Ancien champion, Bruce Fury a dû arrêter sa carrière lorsque son passé criminel a été exposé."
+      },
+      {
+        "titre": "Pouvoir",
+        "texte": "Il utilise les attaques Sound Waves et Sound Shot, et peut amplifier les ondes sonores de sa voix."
+      },
+      {
+        "titre": "Ligue de combat",
+        "texte": "Il met le numéro 6 hors de combat puis déclare forfait après avoir gagné assez d’argent. Avant de partir, il blesse Bagha Rogue avec un Sound Shot."
+      }
+    ]
+  },
+  {
+    "id": "bagha-rogue",
+    "nom": "Bagha Rogue",
+    "resume": "Criminel recherché capable de se transformer en tigre-requin.",
+    "tags": [
+      "personnage",
+      "ennemi",
+      "combattant",
+      "utilisateur"
+    ],
+    "spoiler": false,
+    "image": "images/personnages/bagha-rogue.webp",
+    "imageAlt": "Bagha Rogue",
+    "imageCaption": "Bagha Rogue.",
+    "illustrations": [
+      {
+        "label": "Forme normale",
+        "image": "images/personnages/bagha-rogue.webp",
+        "imageAlt": "Bagha Rogue",
+        "description": "Bagha Rogue, lors du tournoi.",
+        "spoiler": false
+      },
+      {
+        "label": "Transformation",
+        "image": "images/personnages/bagha-rogue-transformation.webp",
+        "imageAlt": "Bagha Rogue transformé",
+        "description": "Bagha Rogue transformé.",
+        "spoiler": true
+      }
+    ],
+    "informations": [
+      {
+        "label": "Pouvoir",
+        "valeur": "Transformation en tigre-requin"
+      },
+      {
+        "label": "Prime",
+        "valeur": "20 000 zens"
+      },
+      {
+        "label": "Numéro au tournoi",
+        "valeur": "11"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Passé",
+        "texte": "Enfant, il est rejeté à cause de transformations qu’il ne contrôle pas. Plus tard, il tue Marie, fille du maire de Flower Town, témoin d’un de ses meurtres, puis prend la fuite."
+      },
+      {
+        "titre": "Capacités",
+        "texte": "Sa transformation lui donne la force et l’agilité du tigre ainsi que la mâchoire et la sauvagerie du requin. Il utilise aussi Ultimate Focus, pour décupler ses réflexes, et Defense Circle."
+      },
+      {
+        "titre": "Ligue de combat",
+        "texte": "Il tue les numéros 3 et 8, puis bat Knife Kid. Privé d’un bras, il est finalement mis K.O. par Shen, Kame et Fox."
+      }
+    ]
+  },
+  {
+    "id": "mr-meche",
+    "nom": "Mr. Mèche",
+    "resume": "Finaliste de la Ligue de combat dont le nom n’est pas encore connu.",
+    "tags": [
+      "personnage",
+      "combattant",
+      "utilisateur"
+    ],
+    "spoiler": true,
+    "image": "images/personnages/mr-meche.webp",
+    "imageAlt": "Mr. Mèche",
+    "imageCaption": "Mr. Mèche.",
+    "informations": [
+      {
+        "label": "Espèce",
+        "valeur": "Humain"
+      },
+      {
+        "label": "Signe distinctif",
+        "valeur": "Mèche noire"
+      },
+      {
+        "label": "Pouvoir",
+        "valeur": "Solar Mode"
+      },
+      {
+        "label": "Numéro au tournoi",
+        "valeur": "14"
+      }
+    ],
+    "sections": [
+      {
+        "titre": "Ligue de combat",
+        "texte": "Il met le numéro 15 à terre d’un seul coup et affirme obéir à des ordres. Un corbeau lui demande de rester d’abord en retrait."
+      },
+      {
+        "titre": "Combat contre Jaguar",
+        "texte": "En phase finale, il affronte Jaguar et active son Solar Mode. L’issue du combat n’est pas encore connue à la fin du chapitre 6."
       }
     ]
   }
