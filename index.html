@@ -315,6 +315,50 @@
             animation: apparition-depuis-gauche 150ms ease-out both;
         }
 
+        .lecteur-ost {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .lecteur-ost:empty {
+            display: none;
+        }
+
+        .bouton-ost {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 40px;
+            padding: 0 14px;
+            border-color: rgba(232, 255, 71, .72);
+            background: rgba(232, 255, 71, .12);
+            color: var(--accent);
+            font-size: .82rem;
+            font-weight: 900;
+            box-shadow: 0 0 16px rgba(232, 255, 71, .1);
+        }
+
+        .icone-ost {
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .bouton-ost-plein-ecran {
+            display: none;
+        }
+
+        .lecteur-ost-message {
+            margin: 0;
+        }
+
+        #app.mode-plein-ecran .lecteur-ost {
+            display: none;
+        }
+
         @keyframes apparition-depuis-droite {
             from {
                 opacity: .85;
@@ -472,6 +516,33 @@
         #app.mode-plein-ecran .bouton-quitter-plein-ecran:hover,
         #app.mode-plein-ecran .bouton-quitter-plein-ecran:focus-visible {
             opacity: 1;
+        }
+
+        #app.mode-plein-ecran .bouton-ost-plein-ecran.disponible {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            right: calc(60px + env(safe-area-inset-right));
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            width: 40px;
+            min-width: 40px;
+            min-height: 40px;
+            padding: 0;
+            border-color: rgba(232, 255, 71, .72);
+            border-radius: 50%;
+            background: rgba(232, 255, 71, .15);
+            color: var(--accent);
+            font-size: 1.1rem;
+            opacity: .8;
+            box-shadow: 0 0 18px rgba(232, 255, 71, .18);
+            transition: opacity .16s ease, background .16s ease;
+        }
+
+        #app.mode-plein-ecran .bouton-ost-plein-ecran.disponible:hover,
+        #app.mode-plein-ecran .bouton-ost-plein-ecran.disponible:focus-visible {
+            opacity: 1;
+            background: rgba(232, 255, 71, .25);
         }
 
         .message-plein-ecran {
@@ -669,6 +740,8 @@
     <script>
         // ===== À MODIFIER =====
         let CHAPITRES = [];
+        let OSTS = [];
+        let erreurChargementOst = false;
         const TITRE = "2 Cool 2 Die";
         const RESUME = "Les 28 chapitres de la bande dessinée.";
         const DROITE_A_GAUCHE = false;
@@ -677,7 +750,156 @@
         const app = document.getElementById("app");
         let c = null, p = 0;
         let sensAnimation = 0;
+        let audioOstActif = null;
+        let ostSelectionnee = null;
+        let messageOst = "";
+        const FICHIER_OSTS = "audios/ost.json";
         const CLE_AVANCEMENT = "2-cool-2-die-avancement";
+
+        function comparerPages(chapitreA, pageA, chapitreB, pageB) {
+            return chapitreA - chapitreB || pageA - pageB;
+        }
+
+        function estDansPlageOst(ost, chapitre, page) {
+            return comparerPages(chapitre, page, ost.debut.chapitre, ost.debut.page) >= 0
+                && comparerPages(chapitre, page, ost.fin.chapitre, ost.fin.page) <= 0;
+        }
+
+        function actualiserLecteurOst() {
+            const bouton = document.getElementById("bouton-ost");
+            const message = document.getElementById("message-ost");
+            if (!bouton || !message) return;
+
+            const enLecture = ostSelectionnee && audioOstActif
+                && !audioOstActif.paused && !audioOstActif.ended;
+            const libelle = `${enLecture ? "Mettre en pause" : "Écouter l’OST"} : ${bouton.dataset.titre}`;
+            document.getElementById("libelle-ost").textContent = libelle;
+            bouton.setAttribute("aria-label", libelle);
+            bouton.setAttribute("aria-pressed", String(Boolean(enLecture)));
+            message.textContent = messageOst;
+
+            const boutonPleinEcran = document.getElementById("bouton-ost-plein-ecran");
+            if (boutonPleinEcran) {
+                boutonPleinEcran.setAttribute("aria-label", libelle);
+                boutonPleinEcran.setAttribute("title", libelle);
+                boutonPleinEcran.setAttribute("aria-pressed", String(Boolean(enLecture)));
+            }
+        }
+
+        function arreterOstEnCours() {
+            const audio = audioOstActif;
+            audioOstActif = null;
+            ostSelectionnee = null;
+            messageOst = "";
+            if (!audio) return;
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+        }
+
+        async function basculerOst(ost) {
+            if (ostSelectionnee === ost && audioOstActif && !audioOstActif.paused) {
+                audioOstActif.pause();
+                return;
+            }
+
+            if (ostSelectionnee !== ost || !audioOstActif) {
+                arreterOstEnCours();
+                ostSelectionnee = ost;
+                const audio = new Audio();
+                audio.preload = "none";
+                audio.volume = 0.7;
+                audio.addEventListener("play", () => {
+                    if (audioOstActif !== audio) return;
+                    messageOst = "";
+                    actualiserLecteurOst();
+                });
+                audio.addEventListener("pause", actualiserLecteurOst);
+                audio.addEventListener("ended", () => {
+                    if (audioOstActif !== audio) return;
+                    messageOst = "Lecture terminée.";
+                    actualiserLecteurOst();
+                });
+                audio.addEventListener("error", () => {
+                    if (audioOstActif !== audio) return;
+                    messageOst = "Impossible de charger cette piste audio.";
+                    actualiserLecteurOst();
+                });
+                audioOstActif = audio;
+            }
+
+            const audio = audioOstActif;
+            if (audio.ended) audio.currentTime = 0;
+            if (!audio.src) {
+                const urlConfiguration = new URL(FICHIER_OSTS, document.baseURI);
+                audio.src = new URL(ost.fichier, urlConfiguration).href;
+            }
+            messageOst = "Chargement de la piste…";
+            actualiserLecteurOst();
+            try {
+                await audio.play();
+            } catch (erreur) {
+                messageOst = "Impossible de lire cette piste dans le navigateur.";
+                actualiserLecteurOst();
+                console.error("La lecture de l’OST a échoué.", erreur);
+            }
+        }
+
+        function afficherLecteurOst() {
+            const conteneur = document.getElementById("lecteur-ost");
+            const boutonPleinEcran = document.getElementById("bouton-ost-plein-ecran");
+            if (!conteneur || !boutonPleinEcran) return;
+            conteneur.replaceChildren();
+            boutonPleinEcran.classList.remove("disponible");
+            boutonPleinEcran.setAttribute("aria-hidden", "true");
+            boutonPleinEcran.tabIndex = -1;
+
+            if (erreurChargementOst) {
+                const message = document.createElement("p");
+                message.className = "lecteur-ost-message";
+                message.textContent = "Les commandes OST sont momentanément indisponibles.";
+                conteneur.append(message);
+                return;
+            }
+
+            const chapitre = c + 1;
+            const page = p + 1;
+            const ost = OSTS.find(piste => estDansPlageOst(piste, chapitre, page));
+            if (!ost) return;
+            const estPageDeDebut = chapitre === ost.debut.chapitre && page === ost.debut.page;
+            if (!estPageDeDebut && ostSelectionnee !== ost) return;
+
+            const bouton = document.createElement("button");
+            bouton.id = "bouton-ost";
+            bouton.className = "bouton-ost";
+            bouton.type = "button";
+            bouton.dataset.titre = ost.titre;
+            bouton.setAttribute("aria-pressed", "false");
+
+            const icone = document.createElement("span");
+            icone.className = "icone-ost";
+            icone.setAttribute("aria-hidden", "true");
+            icone.textContent = "🔊";
+
+            const libelle = document.createElement("span");
+            libelle.id = "libelle-ost";
+
+            const message = document.createElement("p");
+            message.id = "message-ost";
+            message.className = "lecteur-ost-message";
+            message.setAttribute("role", "status");
+            message.setAttribute("aria-live", "polite");
+
+            bouton.append(icone, libelle);
+            bouton.addEventListener("click", () => basculerOst(ost));
+            boutonPleinEcran.classList.add("disponible");
+            boutonPleinEcran.setAttribute("aria-hidden", "false");
+            boutonPleinEcran.tabIndex = 0;
+            boutonPleinEcran.setAttribute("aria-pressed", "false");
+            boutonPleinEcran.onclick = () => basculerOst(ost);
+            conteneur.append(bouton, message);
+            actualiserLecteurOst();
+        }
 
         function chargerAvancement() {
             try {
@@ -762,6 +984,7 @@
             c = m && CHAPITRES[m[1] - 1] ? m[1] - 1 : null;
             document.title = TITRE;
             if (c === null) {
+                arreterOstEnCours();
                 app.innerHTML = `<header class="hero">
                     <div>
                         <p class="eyebrow">Bande dessinée originale</p>
@@ -796,6 +1019,9 @@
             }
             const pages = CHAPITRES[c].pages;
             p = Math.max(0, Math.min(m[2] - 1, pages.length - 1));
+            if (ostSelectionnee && !estDansPlageOst(ostSelectionnee, c + 1, p + 1)) {
+                arreterOstEnCours();
+            }
             sauvegarderAvancement(c, p);
             const debut = c === 0 && p === 0;
             const fin = c === CHAPITRES.length - 1 && p === pages.length - 1;
@@ -812,15 +1038,18 @@
                     </div>
                 </header>
                 <button id="quitter-plein-ecran" class="bouton-quitter-plein-ecran" type="button" aria-label="Quitter le plein écran" title="Quitter le plein écran"><span aria-hidden="true">×</span></button>
+                <button id="bouton-ost-plein-ecran" class="bouton-ost-plein-ecran" type="button" aria-label="Écouter l’OST" aria-pressed="false" aria-hidden="true" tabindex="-1"><span aria-hidden="true">🔊</span></button>
                 <div class="feuille">
                     <img id="planche" class="${animation}" src="${pages[p]}" alt="Page ${p + 1}">
                 </div>
+                <div id="lecteur-ost" class="lecteur-ost"></div>
                 <nav>${DROITE_A_GAUCHE ? suiv + prec : prec + suiv}</nav>
                 <p id="message-plein-ecran" class="message-plein-ecran" role="status" aria-live="polite"></p>`;
             document.getElementById("prec").onclick = () => tourner(-1);
             document.getElementById("suiv").onclick = () => tourner(1);
             document.getElementById("plein-ecran").onclick = entrerModePleinEcran;
             document.getElementById("quitter-plein-ecran").onclick = quitterModePleinEcran;
+            afficherLecteurOst();
             const planche = document.getElementById("planche");
             planche.onclick = event => {
                 if (glissementDetecte) {
@@ -902,6 +1131,28 @@
             }
         });
         addEventListener("hashchange", afficher);
+        fetch(FICHIER_OSTS)
+            .then(reponse => {
+                if (!reponse.ok) throw new Error(`Fichier ${FICHIER_OSTS} introuvable`);
+                return reponse.json();
+            })
+            .then(pistes => {
+                if (!Array.isArray(pistes)) throw new Error("Le fichier ost.json doit contenir une liste.");
+                const invalide = pistes.some(piste => !piste
+                    || !piste.debut || !piste.fin
+                    || !Number.isInteger(piste.debut.chapitre) || !Number.isInteger(piste.debut.page)
+                    || !Number.isInteger(piste.fin.chapitre) || !Number.isInteger(piste.fin.page)
+                    || typeof piste.titre !== "string" || typeof piste.fichier !== "string"
+                    || comparerPages(piste.debut.chapitre, piste.debut.page, piste.fin.chapitre, piste.fin.page) > 0);
+                if (invalide) throw new Error("Une entrée de ost.json est invalide.");
+                OSTS = pistes;
+                afficherLecteurOst();
+            })
+            .catch(erreur => {
+                erreurChargementOst = true;
+                console.error("Impossible de charger la configuration des OST.", erreur);
+                afficherLecteurOst();
+            });
         fetch("chapters.json")
             .then(reponse => {
                 if (!reponse.ok) throw new Error("Manifeste introuvable");

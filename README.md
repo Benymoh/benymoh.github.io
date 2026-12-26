@@ -12,6 +12,7 @@ Choisissez un chapitre sur la page d’accueil, puis avancez ou reculez avec les
 
 - `index.html` contient le lecteur.
 - `chapters.json` répertorie les chapitres et l’ordre de leurs pages.
+- `audios/ost.json` associe les pistes audio à leur passage : `debut` et `fin` contiennent chacun un `chapitre` et une `page` (numérotation à partir de 1). La page de fin est incluse ; la piste s’arrête quand on passe à la suivante. Le bouton apparaît à la page de début et reste disponible pendant la plage. L’audio n’est chargé qu’après le clic.
 - `config/generate-manifest.js` génère `chapters.json` depuis les dossiers de chapitres (`node config/generate-manifest.js`).
 - `config/` contient aussi la configuration Jekyll (`--config config/_config.yml`), le manifeste de l’application web et les variantes d’icône générées depuis `2c2d_logo.png`.
 - `pages/` contient les images du manga.
