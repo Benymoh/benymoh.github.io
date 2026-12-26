@@ -6,7 +6,7 @@ Bienvenue sur le site de lecture en ligne du manga **2 Cool 2 Die**. Vous pouvez
 
 ## Comment lire
 
-Choisissez un chapitre sur la page d’accueil, puis avancez ou reculez avec les boutons du lecteur. Vous pouvez aussi cliquer sur une page, utiliser les flèches du clavier ou faire glisser votre doigt sur un écran tactile.
+Choisissez un chapitre sur la page d’accueil, puis avancez ou reculez avec les boutons du lecteur. Pour rejoindre directement une page, indiquez son numéro dans le champ « Aller à ». Vous pouvez aussi cliquer sur une page, utiliser les flèches du clavier ou faire glisser votre doigt sur un écran tactile.
 
 ## Contenu du site
 

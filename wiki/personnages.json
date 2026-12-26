@@ -468,7 +468,8 @@
     "nom": "Saba",
     "image": "images/personnages/saba.webp",
     "imageAlt": "Saba",
-    "resume": "Princesse du Pays des sables capable de guérir Fox.",
+    "imageCaption": "Saba, princesse du Pays des sables.",
+    "resume": "Princesse du Pays des sables.",
     "tags": [
       "personnage",
       "princesse",

@@ -287,6 +287,37 @@
             color: var(--texte);
         }
 
+        .aller-page {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            color: var(--muted);
+            font-size: .78rem;
+        }
+
+        .aller-page input {
+            width: 64px;
+            min-height: 40px;
+            padding: 0 8px;
+            border: 1px solid var(--bordure);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--texte);
+            font: 700 .85rem/1 system-ui, sans-serif;
+        }
+
+        .aller-page button {
+            min-height: 40px;
+            padding: 0 10px;
+            font-size: .78rem;
+        }
+
+        .aller-page button:hover,
+        .aller-page input:focus-visible {
+            border-color: var(--accent);
+        }
+
         .feuille {
             display: grid;
             place-items: center;
@@ -340,6 +371,14 @@
             font-size: .82rem;
             font-weight: 900;
             box-shadow: 0 0 16px rgba(232, 255, 71, .1);
+        }
+
+        .bouton-ost[aria-pressed="true"],
+        .bouton-ost[aria-pressed="true"]:hover {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #111114;
+            box-shadow: 0 0 20px rgba(232, 255, 71, .28);
         }
 
         .icone-ost {
@@ -471,9 +510,35 @@
             background: var(--fond);
         }
 
-        #app.mode-plein-ecran .lecteur-header,
         #app.mode-plein-ecran nav {
             display: none;
+        }
+
+        #app.mode-plein-ecran .lecteur-header {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            left: calc(12px + env(safe-area-inset-left));
+            z-index: 2;
+            display: block;
+            margin: 0;
+        }
+
+        #app.mode-plein-ecran .lecteur-header .retour,
+        #app.mode-plein-ecran .lecteur-header .page-info,
+        #app.mode-plein-ecran .lecteur-header .bouton-plein-ecran {
+            display: none;
+        }
+
+        #app.mode-plein-ecran .lecteur-header .lecteur-actions {
+            display: block;
+        }
+
+        #app.mode-plein-ecran .aller-page {
+            padding: 4px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 12px;
+            background: rgba(17, 17, 20, .78);
+            backdrop-filter: blur(8px);
         }
 
         #app.mode-plein-ecran .feuille {
@@ -545,6 +610,13 @@
             background: rgba(232, 255, 71, .25);
         }
 
+        #app.mode-plein-ecran .bouton-ost-plein-ecran.disponible[aria-pressed="true"],
+        #app.mode-plein-ecran .bouton-ost-plein-ecran.disponible[aria-pressed="true"]:hover {
+            opacity: 1;
+            background: var(--accent);
+            color: #111114;
+        }
+
         .message-plein-ecran {
             display: none;
             position: fixed;
@@ -612,6 +684,16 @@
                 background: linear-gradient(var(--fond) 72%, transparent);
             }
 
+            .lecteur-actions {
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .aller-page input,
+            .aller-page button {
+                min-height: 44px;
+            }
+
             .feuille img {
                 width: 100%;
                 max-height: min(76vh, 900px);
@@ -664,6 +746,10 @@
             .lecteur-header {
                 grid-template-columns: 1fr;
                 gap: 6px;
+            }
+
+            .lecteur-actions {
+                row-gap: 8px;
             }
 
             .page-info {
@@ -1034,6 +1120,12 @@
                     <a class="retour" href="#">← Tous les chapitres</a>
                     <div class="lecteur-actions">
                         <div class="page-info"><strong>${CHAPITRES[c].titre}</strong><br>Page ${p + 1} sur ${pages.length}</div>
+                        <form id="aller-page" class="aller-page">
+                            <label for="numero-page">Aller à</label>
+                            <input id="numero-page" name="page" type="number" min="1" max="${pages.length}" step="1" value="${p + 1}" inputmode="numeric" required aria-label="Numéro de page">
+                            <span>/ ${pages.length}</span>
+                            <button type="submit">Aller</button>
+                        </form>
                         <button id="plein-ecran" class="bouton-plein-ecran" type="button" aria-label="Afficher la page seule en plein écran" aria-pressed="${app.classList.contains("mode-plein-ecran")}" title="Plein écran"><span aria-hidden="true">⛶</span></button>
                     </div>
                 </header>
@@ -1049,6 +1141,15 @@
             document.getElementById("suiv").onclick = () => tourner(1);
             document.getElementById("plein-ecran").onclick = entrerModePleinEcran;
             document.getElementById("quitter-plein-ecran").onclick = quitterModePleinEcran;
+            document.getElementById("aller-page").addEventListener("submit", event => {
+                event.preventDefault();
+                const numeroPage = Number(document.getElementById("numero-page").value);
+                if (!Number.isInteger(numeroPage) || numeroPage < 1 || numeroPage > pages.length) {
+                    document.getElementById("numero-page").reportValidity();
+                    return;
+                }
+                location.hash = `${c + 1}-${numeroPage}`;
+            });
             afficherLecteurOst();
             const planche = document.getElementById("planche");
             planche.onclick = event => {
@@ -1112,6 +1213,7 @@
                 return;
             }
 
+            if (e.target instanceof HTMLInputElement) return;
             if (e.key === avant) tourner(1);
             if (e.key === arriere) tourner(-1);
         });
